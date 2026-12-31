@@ -574,7 +574,7 @@
 
         .quickpad-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 7px;
         }
 
@@ -843,6 +843,32 @@
             font-weight: 800;
             color: var(--text);
             outline: none;
+        }
+
+        .items-total-bar {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--amber-soft);
+            border: 1.5px solid #ecc98e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .items-total-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .items-total-value {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text);
         }
 
         /* ==================== MENU 2: OMSET ==================== */
@@ -1124,6 +1150,144 @@
             font-size: 12px;
         }
 
+        /* ==================== MENU 4: TERLARIS & RIWAYAT KELUAR ITEM ==================== */
+        .period-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--surface);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .period-btn {
+            min-height: 40px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .period-btn.active {
+            background: var(--text);
+            color: var(--amber);
+            font-weight: 800;
+        }
+
+        .rank-item {
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .rank-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .rank-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .rank-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .rank-badge {
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px;
+            border-radius: 8px;
+            background: var(--amber-soft);
+            border: 1px solid #ecc98e;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rank-badge.top-1 {
+            background: var(--amber);
+            border-color: var(--amber-dark);
+        }
+
+        .rank-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rank-qty {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .group-card {
+            background: var(--bg-cream);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 11px 12px;
+        }
+
+        .group-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 7px;
+            margin-bottom: 7px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .group-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .group-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .group-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .group-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
         .empty-state {
             text-align: center;
             padding: 24px 16px;
@@ -1154,10 +1318,10 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-top: 1.5px solid var(--border);
-            padding: 6px 10px calc(6px + var(--safe-bottom));
+            padding: 6px 8px calc(6px + var(--safe-bottom));
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
             box-shadow: 0 -6px 20px -8px rgba(45, 31, 20, 0.14);
         }
 
@@ -1253,6 +1417,13 @@
                 align-items: start;
             }
 
+            .cols-2-terlaris {
+                display: grid;
+                grid-template-columns: 5fr 7fr;
+                gap: 16px;
+                align-items: start;
+            }
+
             .sticky-col {
                 position: sticky;
                 top: 78px;
@@ -1261,27 +1432,27 @@
     </style>
 </head>
 <body>
-
     <div class="app-shell">
 
-        <!-- ==================== HEADER ATAS (HANYA BRAND & TAB LANDSCAPE) ==================== -->
+        <!-- ==================== HEADER ==================== -->
         <header class="app-header">
             <div class="brand-wrap">
                 <div class="brand-logo" aria-hidden="true">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/>
                     </svg>
                 </div>
                 <div class="brand-text">
-                    <div class="brand-title">Kedai Sore; Sor Talok</div>
-                    <div class="brand-subtitle">Stock Opname Harian</div>
+                    <div class="brand-title">Stock Opname</div>
+                    <div class="brand-subtitle">Kedai Sore; Sor Talok</div>
                 </div>
             </div>
 
-            <nav class="top-nav" aria-label="Navigasi Utama">
+            <!-- Navigasi Atas (Tampil di Mode Landscape / Desktop) -->
+            <nav class="top-nav" aria-label="Navigasi Atas">
                 <button type="button" class="top-nav-btn active" data-tab="opname" onclick="window.switchTab('opname')">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/>
                     </svg>
                     <span>Opname</span>
                 </button>
@@ -1297,6 +1468,12 @@
                     </svg>
                     <span>Riwayat</span>
                     <span class="nav-badge" id="top-history-badge">0</span>
+                </button>
+                <button type="button" class="top-nav-btn" data-tab="terlaris" onclick="window.switchTab('terlaris')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Terlaris</span>
                 </button>
             </nav>
         </header>
@@ -1360,7 +1537,7 @@
                                 </div>
                             </div>
 
-                            <!-- Komponen Angka Cepat (BUKAN kalkulator aritmatika) -->
+                            <!-- Tombol Cepat 00 & 000 -->
                             <div class="quickpad-box">
                                 <div class="quickpad-targets">
                                     <button type="button" class="target-pill active" id="pill-addPrice" onclick="window.setQuickTarget('addPrice')">Isi Harga Jual</button>
@@ -1369,23 +1546,8 @@
                                 </div>
 
                                 <div class="quickpad-grid">
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('1')">1</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('2')">2</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('3')">3</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('4')">4</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('5')">5</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('6')">6</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('7')">7</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('8')">8</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('9')">9</button>
-                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('0')">0</button>
                                     <button type="button" class="qp-key zeros" onclick="window.pressQuickDigit('00')">00</button>
                                     <button type="button" class="qp-key zeros" onclick="window.pressQuickDigit('000')">000</button>
-                                </div>
-
-                                <div class="quickpad-utils">
-                                    <button type="button" class="qp-util qp-back" onclick="window.pressQuickBackspace()">⌫ Hapus</button>
-                                    <button type="button" class="qp-util qp-clear" onclick="window.pressQuickClear()">C Bersihkan</button>
                                 </div>
                             </div>
 
@@ -1415,6 +1577,11 @@
                             </div>
 
                             <div class="items-list" id="items-list"></div>
+
+                            <div class="items-total-bar" id="items-total-bar">
+                                <span class="items-total-label">Total Harga</span>
+                                <strong class="items-total-value" id="items-total-price">Rp 0</strong>
+                            </div>
                         </div>
 
                         <!-- Card Aksi Akhir Hari (SATU-SATUNYA TOMBOL SIMPAN DI MENU OPNAME) -->
@@ -1633,6 +1800,61 @@
                 </div>
             </section>
 
+            <!-- =================================================================
+                 MENU 4: TERLARIS & RIWAYAT KELUAR ITEM (PER HARI / MINGGU / BULAN)
+                 ================================================================= -->
+            <section id="tab-terlaris" class="hidden" aria-label="Menu Terlaris dan Riwayat Keluar Item">
+                <div class="stack">
+                    <!-- Filter Periode: Per Hari, Per Minggu, Per Bulan -->
+                    <div class="period-bar" role="tablist" aria-label="Filter Periode Laporan">
+                        <button type="button" class="period-btn active" data-period="day" onclick="window.setReportPeriod('day')">Per Hari</button>
+                        <button type="button" class="period-btn" data-period="week" onclick="window.setReportPeriod('week')">Per Minggu</button>
+                        <button type="button" class="period-btn" data-period="month" onclick="window.setReportPeriod('month')">Per Bulan</button>
+                    </div>
+
+                    <div class="cols-2-terlaris">
+                        <!-- Kolom Kiri: Item Paling Laku -->
+                        <div class="stack">
+                            <div class="card card-warm">
+                                <div class="card-head">
+                                    <div>
+                                        <div class="card-title">Item Paling Laku</div>
+                                        <div class="card-subtitle" id="terlaris-period-label">Hari Ini</div>
+                                    </div>
+                                    <span class="pill-status" style="background:var(--amber);color:var(--text);" id="terlaris-total-pcs">0 pcs</span>
+                                </div>
+
+                                <div class="grid-2" style="margin-bottom:10px;">
+                                    <div class="stat-box" style="background:var(--surface);">
+                                        <div class="stat-label">Total Keluar</div>
+                                        <div class="stat-val" style="font-size:15px;" id="terlaris-stat-pcs">0 pcs</div>
+                                    </div>
+                                    <div class="stat-box" style="background:var(--surface);">
+                                        <div class="stat-label">Jenis Item</div>
+                                        <div class="stat-val" style="font-size:15px;" id="terlaris-stat-jenis">0 item</div>
+                                    </div>
+                                </div>
+
+                                <div id="terlaris-ranking-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Riwayat Keluar Item per Hari / Minggu / Bulan -->
+                        <div class="stack">
+                            <div class="card">
+                                <div class="card-head">
+                                    <div>
+                                        <div class="card-title" id="outflow-history-title">Riwayat Keluar Item Per Hari</div>
+                                        <div class="card-subtitle" id="outflow-history-sub">Rekap jumlah keluar dikelompokkan harian</div>
+                                    </div>
+                                </div>
+                                <div class="stack" id="outflow-history-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
 
         <!-- ==================== BOTTOM NAV (PORTRAIT ONLY) ==================== -->
@@ -1655,6 +1877,12 @@
                 </svg>
                 <span>Riwayat</span>
                 <span class="nav-badge" id="bottom-history-badge">0</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-tab="terlaris" onclick="window.switchTab('terlaris')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                <span>Terlaris</span>
             </button>
         </nav>
 
@@ -1748,6 +1976,7 @@
             }
 
             var activeTab = 'opname';
+            var reportPeriod = 'day'; // 'day' | 'week' | 'month'
             var searchQuery = '';
             var editingId = null;
             var quickDrawerOpen = false;
@@ -1767,27 +1996,34 @@
             var calcJustEq = false;
 
             // =================================================================
-            // 4. HELPER UMUM
+            // 4. HELPER UTILITIES
             // =================================================================
-            function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#039;');
+            function formatNumStr(num) {
+                var n = Number(num) || 0;
+                return Math.abs(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
             }
 
             function formatRupiah(num) {
                 var n = Number(num) || 0;
-                var abs = Math.round(Math.abs(n)).toLocaleString('id-ID');
-                return (n < 0 ? '-Rp ' : 'Rp ') + abs;
+                var prefix = n < 0 ? '-Rp ' : 'Rp ';
+                return prefix + Math.abs(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
             }
 
-            function formatNumStr(str) {
-                var digits = String(str || '').replace(/\D/g, '');
-                if (!digits) return '';
-                return Number(digits).toLocaleString('id-ID');
+            function escapeHtml(str) {
+                return String(str === null || str === undefined ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getTodayKey() {
+                var d = new Date();
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
             }
 
             function getTodayStr() {
@@ -1799,51 +2035,52 @@
                 });
             }
 
-            function getTodayKey() {
-                var now = new Date();
-                var y = now.getFullYear();
-                var m = String(now.getMonth() + 1).padStart(2, '0');
-                var d = String(now.getDate()).padStart(2, '0');
-                return y + '-' + m + '-' + d;
+            function getSummary() {
+                var totalPcs = 0;
+                var totalOmset = 0;
+                var jenisTerjual = 0;
+                for (var i = 0; i < state.items.length; i++) {
+                    var qty = Number(state.items[i].outQty) || 0;
+                    var price = Number(state.items[i].price) || 0;
+                    if (qty > 0) {
+                        totalPcs += qty;
+                        totalOmset += qty * price;
+                        jenisTerjual += 1;
+                    }
+                }
+                return {
+                    totalPcs: totalPcs,
+                    totalOmset: totalOmset,
+                    jenisTerjual: jenisTerjual,
+                    laba: totalOmset - (Number(state.modalAwal) || 0)
+                };
             }
 
-            function showToast(msg, isError) {
+            function showToast(message, isError) {
                 var wrap = document.getElementById('toast-wrap');
-                var el = document.getElementById('toast-msg');
-                if (!wrap || !el) return;
-                el.textContent = (isError ? '⚠ ' : '✓ ') + msg;
+                var msgEl = document.getElementById('toast-msg');
+                if (!wrap || !msgEl) return;
+                msgEl.textContent = message;
+                msgEl.style.borderColor = isError ? '#dc2626' : 'var(--amber)';
                 wrap.classList.remove('hidden');
-                if (toastTimer) clearTimeout(toastTimer);
+                clearTimeout(toastTimer);
                 toastTimer = setTimeout(function () {
                     wrap.classList.add('hidden');
-                }, 2200);
+                }, 2400);
             }
 
             function copyText(text, successMsg) {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(function () {
-                        showToast(successMsg);
-                    }).catch(function () {
-                        fallbackCopy(text, successMsg);
-                    });
-                } else {
-                    fallbackCopy(text, successMsg);
-                }
-            }
-
-            function fallbackCopy(text, successMsg) {
                 var ta = document.createElement('textarea');
                 ta.value = text;
-                ta.setAttribute('readonly', '');
                 ta.style.position = 'fixed';
                 ta.style.top = '-9999px';
-                ta.style.left = '-9999px';
+                ta.style.opacity = '0';
                 document.body.appendChild(ta);
+                ta.focus();
                 ta.select();
-                ta.setSelectionRange(0, text.length);
                 try {
                     var ok = document.execCommand('copy');
-                    if (ok) showToast(successMsg);
+                    if (ok) showToast(successMsg || 'Berhasil disalin!');
                     else showToast('Gagal menyalin teks.', true);
                 } catch (e) {
                     showToast('Gagal menyalin teks.', true);
@@ -1852,28 +2089,12 @@
                 }
             }
 
-            function getSummary() {
-                var totalPcs = 0;
-                var totalOmset = 0;
-                var jenisTerjual = 0;
-                for (var i = 0; i < state.items.length; i++) {
-                    var it = state.items[i];
-                    var qty = Number(it.outQty) || 0;
-                    var price = Number(it.price) || 0;
-                    totalPcs += qty;
-                    totalOmset += qty * price;
-                    if (qty > 0) jenisTerjual++;
-                }
-                var laba = totalOmset - state.modalAwal;
-                return { totalPcs: totalPcs, totalOmset: totalOmset, jenisTerjual: jenisTerjual, laba: laba };
-            }
-
             // =================================================================
-            // 5. NAVIGASI 3 TAB
+            // 5. NAVIGASI 4 TAB
             // =================================================================
             window.switchTab = function (tab) {
                 activeTab = tab;
-                var tabs = ['opname', 'omset', 'riwayat'];
+                var tabs = ['opname', 'omset', 'riwayat', 'terlaris'];
                 for (var i = 0; i < tabs.length; i++) {
                     var el = document.getElementById('tab-' + tabs[i]);
                     if (el) el.classList.toggle('hidden', tabs[i] !== tab);
@@ -2303,8 +2524,10 @@
                 var sum = getSummary();
                 var d = document.getElementById('opname-date-label');
                 var b = document.getElementById('strip-total-badge');
+                var t = document.getElementById('items-total-price');
                 if (d) d.textContent = getTodayStr();
                 if (b) b.textContent = 'Total Keluar: ' + sum.totalPcs + ' pcs';
+                if (t) t.textContent = formatRupiah(sum.totalOmset);
                 renderPresets();
                 renderItemsList();
                 syncQuickTargetUI();
@@ -2848,45 +3071,302 @@
                 var html = '';
                 for (var i = 0; i < state.history.length; i++) {
                     var rec = state.history[i];
-                    var isMinus = (Number(rec.laba) || 0) < 0;
-                    var isExp = !!expandedHistory[rec.id];
                     var isArmed = armed.delHistId === rec.id;
                     var sold = (rec.items || []).filter(function (it) { return (Number(it.outQty) || 0) > 0; });
 
-                    var detailHtml = '';
-                    if (isExp) {
-                        if (sold.length === 0) {
-                            detailHtml = '<div class="history-detail">Tidak ada barang keluar tercatat.</div>';
-                        } else {
-                            detailHtml = '<div class="history-detail">';
-                            for (var j = 0; j < sold.length; j++) {
-                                var s = sold[j];
-                                detailHtml += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);">'
-                                    + '<span>' + escapeHtml(s.name) + ' <b>×' + s.outQty + '</b></span>'
-                                    + '<strong>' + formatRupiah(s.price * s.outQty) + '</strong></div>';
-                            }
-                            detailHtml += '</div>';
+                    var txTotal = 0;
+                    for (var t = 0; t < sold.length; t++) {
+                        txTotal += (Number(sold[t].price) || 0) * (Number(sold[t].outQty) || 0);
+                    }
+
+                    var itemsHtml = '';
+                    if (sold.length === 0) {
+                        itemsHtml = '<div class="history-detail" style="color:var(--text-muted);">Tidak ada barang keluar tercatat.</div>';
+                    } else {
+                        itemsHtml = '<div class="history-detail">';
+                        for (var j = 0; j < sold.length; j++) {
+                            var s = sold[j];
+                            itemsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border);">'
+                                + '<span>' + escapeHtml(s.name) + ' <b>×' + s.outQty + '</b></span>'
+                                + '<strong>' + formatRupiah(s.price * s.outQty) + '</strong></div>';
                         }
+                        itemsHtml += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:7px;margin-top:4px;border-top:1.5px solid var(--border);font-size:13px;">'
+                            + '<span style="font-weight:800;color:var(--text-muted);">Total Harga</span>'
+                            + '<strong style="font-weight:900;color:var(--text);">' + formatRupiah(txTotal) + '</strong></div>';
+                        itemsHtml += '</div>';
                     }
 
                     html += '<div class="history-card">'
                         + '<div class="history-head">'
                         + '<div><div class="history-date">' + escapeHtml(rec.dateLabel) + '</div>'
-                        + '<div class="history-sub">' + rec.totalPcs + ' pcs keluar</div></div>'
-                        + '<span class="pill-status ' + (isMinus ? 'pill-red' : 'pill-green') + '">' + (isMinus ? 'Kurang: ' : 'Laba: ') + formatRupiah(rec.laba) + '</span>'
+                        + '<div class="history-sub">' + sold.length + ' jenis barang</div></div>'
+                        + '<span class="pill-status" style="background:var(--amber-soft);color:var(--text);">' + rec.totalPcs + ' pcs keluar</span>'
                         + '</div>'
-                        + '<div class="grid-2" style="margin-top:8px;">'
-                        + '<div class="stat-box" style="padding:7px 9px;"><div class="stat-label">Modal Awal</div><div style="font-weight:800;font-size:13.5px;">' + formatRupiah(rec.modalAwal) + '</div></div>'
-                        + '<div class="stat-box" style="padding:7px 9px;"><div class="stat-label">Total Omset</div><div style="font-weight:800;font-size:13.5px;">' + formatRupiah(rec.totalOmset) + '</div></div>'
-                        + '</div>'
-                        + detailHtml
+                        + itemsHtml
                         + '<div style="display:flex;gap:6px;margin-top:8px;">'
                         + '<button type="button" class="btn btn-wa btn-sm" style="flex:1;" onclick="window.copyHistoryWA(\'' + rec.id + '\')">Salin WA</button>'
-                        + '<button type="button" class="btn btn-outline btn-sm" onclick="window.toggleHistoryDetail(\'' + rec.id + '\')">' + (isExp ? 'Tutup' : 'Rincian') + '</button>'
                         + '<button type="button" class="btn ' + (isArmed ? 'btn-danger-armed' : 'btn-danger') + ' btn-sm" onclick="window.handleDeleteHistory(\'' + rec.id + '\')">' + (isArmed ? 'Yakin?' : 'Hapus') + '</button>'
                         + '</div></div>';
                 }
                 listEl.innerHTML = html;
+            }
+
+            // =================================================================
+            // 9B. MENU 4: ITEM PALING LAKU & RIWAYAT KELUAR (HARI / MINGGU / BULAN)
+            // =================================================================
+            function parseRecordDate(rec) {
+                if (rec && rec.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(rec.dateKey)) {
+                    var parts = rec.dateKey.split('-');
+                    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                }
+                if (rec && rec.id && /^h-\d+$/.test(rec.id)) {
+                    var ts = Number(rec.id.slice(2));
+                    if (!isNaN(ts)) return new Date(ts);
+                }
+                return new Date();
+            }
+
+            function formatDateKey(d) {
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function getDayGroupInfo(d) {
+                return {
+                    key: formatDateKey(d),
+                    sortVal: new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(),
+                    label: d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })
+                };
+            }
+
+            function getWeekGroupInfo(d) {
+                var base = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                var dayOfWeek = base.getDay(); // 0=Minggu, 1=Senin...
+                var diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+                var mon = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diffToMon);
+                var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+                var monStr = mon.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+                var sunStr = sun.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                return {
+                    key: 'W-' + formatDateKey(mon),
+                    sortVal: mon.getTime(),
+                    label: 'Minggu ' + monStr + ' – ' + sunStr
+                };
+            }
+
+            function getMonthGroupInfo(d) {
+                var first = new Date(d.getFullYear(), d.getMonth(), 1);
+                var mKey = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+                return {
+                    key: mKey,
+                    sortVal: first.getTime(),
+                    label: first.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+                };
+            }
+
+            function getGroupInfoByPeriod(d, period) {
+                if (period === 'week') return getWeekGroupInfo(d);
+                if (period === 'month') return getMonthGroupInfo(d);
+                return getDayGroupInfo(d);
+            }
+
+            function getAllOutflowSources() {
+                var sources = [];
+                for (var i = 0; i < state.history.length; i++) {
+                    var rec = state.history[i];
+                    var dt = parseRecordDate(rec);
+                    sources.push({ dateObj: dt, items: rec.items || [] });
+                }
+
+                // Sertakan juga catatan aktif hari ini yang belum disimpan (jika ada pcs keluar)
+                var activeSold = state.items.filter(function (it) { return (Number(it.outQty) || 0) > 0; });
+                if (activeSold.length > 0) {
+                    sources.push({ dateObj: new Date(), items: activeSold });
+                }
+                return sources;
+            }
+
+            window.setReportPeriod = function (period) {
+                reportPeriod = period;
+                var btns = document.querySelectorAll('[data-period]');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('active', btns[i].getAttribute('data-period') === period);
+                }
+                renderTerlaris();
+            };
+
+            function renderTerlaris() {
+                var now = new Date();
+                var curGroup = getGroupInfoByPeriod(now, reportPeriod);
+                var sources = getAllOutflowSources();
+
+                // Update label periode
+                var periodLabelEl = document.getElementById('terlaris-period-label');
+                var histTitleEl = document.getElementById('outflow-history-title');
+                var histSubEl = document.getElementById('outflow-history-sub');
+
+                if (reportPeriod === 'day') {
+                    if (periodLabelEl) periodLabelEl.textContent = 'Hari Ini • ' + curGroup.label;
+                    if (histTitleEl) histTitleEl.textContent = 'Riwayat Keluar Item Per Hari';
+                    if (histSubEl) histSubEl.textContent = 'Rekap jumlah item keluar dikelompokkan per hari';
+                } else if (reportPeriod === 'week') {
+                    if (periodLabelEl) periodLabelEl.textContent = 'Minggu Ini • ' + curGroup.label;
+                    if (histTitleEl) histTitleEl.textContent = 'Riwayat Keluar Item Per Minggu';
+                    if (histSubEl) histSubEl.textContent = 'Rekap jumlah item keluar dikelompokkan per minggu';
+                } else {
+                    if (periodLabelEl) periodLabelEl.textContent = 'Bulan Ini • ' + curGroup.label;
+                    if (histTitleEl) histTitleEl.textContent = 'Riwayat Keluar Item Per Bulan';
+                    if (histSubEl) histSubEl.textContent = 'Rekap jumlah item keluar dikelompokkan per bulan';
+                }
+
+                // 1. Hitung Item Paling Laku (untuk periode berjalan) & Kelompok Riwayat Keluar
+                var topMap = {};
+                var topTotalPcs = 0;
+                var groupsMap = {};
+
+                for (var i = 0; i < sources.length; i++) {
+                    var src = sources[i];
+                    var gInfo = getGroupInfoByPeriod(src.dateObj, reportPeriod);
+
+                    if (!groupsMap[gInfo.key]) {
+                        groupsMap[gInfo.key] = {
+                            key: gInfo.key,
+                            sortVal: gInfo.sortVal,
+                            label: gInfo.label,
+                            totalPcs: 0,
+                            txCount: 0,
+                            itemsMap: {}
+                        };
+                    }
+
+                    var grp = groupsMap[gInfo.key];
+                    var hasSoldInSource = false;
+
+                    for (var j = 0; j < src.items.length; j++) {
+                        var it = src.items[j];
+                        var qty = Number(it.outQty) || 0;
+                        var price = Number(it.price) || 0;
+                        if (qty <= 0) continue;
+
+                        hasSoldInSource = true;
+                        var nameClean = String(it.name || '').trim();
+                        var itemKey = nameClean.toLowerCase();
+
+                        // Masuk ke kelompok riwayat periode (per hari / minggu / bulan)
+                        if (!grp.itemsMap[itemKey]) {
+                            grp.itemsMap[itemKey] = { name: nameClean, qty: 0, omset: 0 };
+                        }
+                        grp.itemsMap[itemKey].qty += qty;
+                        grp.itemsMap[itemKey].omset += qty * price;
+                        grp.totalPcs += qty;
+
+                        // Jika termasuk periode berjalan (Hari Ini / Minggu Ini / Bulan Ini), masuk ranking terlaris
+                        if (gInfo.key === curGroup.key) {
+                            if (!topMap[itemKey]) {
+                                topMap[itemKey] = { name: nameClean, qty: 0, omset: 0 };
+                            }
+                            topMap[itemKey].qty += qty;
+                            topMap[itemKey].omset += qty * price;
+                            topTotalPcs += qty;
+                        }
+                    }
+
+                    if (hasSoldInSource) {
+                        grp.txCount += 1;
+                    }
+                }
+
+                // Render Item Paling Laku
+                var topArr = [];
+                for (var tk in topMap) {
+                    if (Object.prototype.hasOwnProperty.call(topMap, tk)) topArr.push(topMap[tk]);
+                }
+                topArr.sort(function (a, b) { return b.qty - a.qty || b.omset - a.omset; });
+
+                var elPill = document.getElementById('terlaris-total-pcs');
+                var elStatPcs = document.getElementById('terlaris-stat-pcs');
+                var elStatJenis = document.getElementById('terlaris-stat-jenis');
+                var rankListEl = document.getElementById('terlaris-ranking-list');
+
+                if (elPill) elPill.textContent = topTotalPcs + ' pcs';
+                if (elStatPcs) elStatPcs.textContent = topTotalPcs + ' pcs';
+                if (elStatJenis) elStatJenis.textContent = topArr.length + ' item';
+
+                if (rankListEl) {
+                    if (topArr.length === 0) {
+                        rankListEl.innerHTML = '<div class="empty-state"><strong>Belum ada item keluar</strong><span>Catat barang keluar di menu Opname lalu simpan ke Riwayat untuk melihat item paling laku.</span></div>';
+                    } else {
+                        var maxQty = topArr[0].qty || 1;
+                        var medals = ['🥇', '🥈', '🥉'];
+                        var rHtml = '';
+                        for (var r = 0; r < topArr.length; r++) {
+                            var row = topArr[r];
+                            var pctW = Math.max(6, Math.round((row.qty / maxQty) * 100));
+                            var badgeTxt = r < 3 ? medals[r] : ('#' + (r + 1));
+                            rHtml += '<div class="rank-item">'
+                                + '<div class="rank-top">'
+                                + '<div class="rank-left">'
+                                + '<span class="rank-badge ' + (r === 0 ? 'top-1' : '') + '">' + badgeTxt + '</span>'
+                                + '<span class="rank-name">' + escapeHtml(row.name) + '</span>'
+                                + '</div>'
+                                + '<span class="rank-qty">' + row.qty + ' pcs</span>'
+                                + '</div>'
+                                + '<div class="progress-track" style="height:7px;"><div class="progress-fill" style="width:' + pctW + '%;"></div></div>'
+                                + '</div>';
+                        }
+                        rankListEl.innerHTML = rHtml;
+                    }
+                }
+
+                // Render Riwayat Keluar Item Per Hari / Per Minggu / Per Bulan
+                var groupArr = [];
+                for (var gk in groupsMap) {
+                    if (Object.prototype.hasOwnProperty.call(groupsMap, gk) && groupsMap[gk].totalPcs > 0) {
+                        groupArr.push(groupsMap[gk]);
+                    }
+                }
+                groupArr.sort(function (a, b) { return b.sortVal - a.sortVal; });
+
+                var histListEl = document.getElementById('outflow-history-list');
+                if (!histListEl) return;
+
+                if (groupArr.length === 0) {
+                    histListEl.innerHTML = '<div class="empty-state"><strong>Belum ada riwayat keluar item</strong><span>Riwayat keluar item akan otomatis terkelompokkan per hari, per minggu, dan per bulan.</span></div>';
+                    return;
+                }
+
+                var gHtml = '';
+                for (var g = 0; g < groupArr.length; g++) {
+                    var gr = groupArr[g];
+                    var gItems = [];
+                    for (var ik in gr.itemsMap) {
+                        if (Object.prototype.hasOwnProperty.call(gr.itemsMap, ik)) gItems.push(gr.itemsMap[ik]);
+                    }
+                    gItems.sort(function (a, b) { return b.qty - a.qty; });
+
+                    var rowsHtml = '';
+                    for (var m = 0; m < gItems.length; m++) {
+                        var gi = gItems[m];
+                        rowsHtml += '<div class="group-row">'
+                            + '<span>' + escapeHtml(gi.name) + '</span>'
+                            + '<strong>' + gi.qty + ' pcs</strong>'
+                            + '</div>';
+                    }
+
+                    gHtml += '<div class="group-card">'
+                        + '<div class="group-head">'
+                        + '<div>'
+                        + '<div class="group-title">' + escapeHtml(gr.label) + '</div>'
+                        + '<div class="group-sub">' + gItems.length + ' jenis item • ' + gr.txCount + ' catatan</div>'
+                        + '</div>'
+                        + '<span class="pill-status" style="background:var(--amber);color:var(--text);">' + gr.totalPcs + ' pcs</span>'
+                        + '</div>'
+                        + '<div>' + rowsHtml + '</div>'
+                        + '</div>';
+                }
+                histListEl.innerHTML = gHtml;
             }
 
             // =================================================================
@@ -2901,6 +3381,9 @@
                 }
                 if (activeTab === 'riwayat') {
                     renderRiwayat();
+                }
+                if (activeTab === 'terlaris') {
+                    renderTerlaris();
                 }
             }
 
