@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Stock Opname — Kedai Sore; Sor Talok</title>
+    <meta name="description" content="Stock Opname Harian Kedai Sore; Sor Talok. Offline-ready, tanpa CDN eksternal.">
+
+    <!-- PURE EMBEDDED CSS (TANPA TAILWIND, GOOGLE FONTS, ATAU ICON CDN) -->
+    <style>
+        :root {
+            --amber: #ffbd59;
+            --amber-dark: #e09a30;
+            --amber-mid: #f5a623;
+            --amber-soft: #fff2d6;
+            --bg-cream: #fffaf0;
+            --bg-outer: #efe6d5;
+            --surface: #ffffff;
+            --border: #f0e2c8;
+            --text: #2d1f14;
+            --text-muted: #7a6450;
+            --green: #15803d;
+            --green-bg: #dcfce7;
+            --green-border: #86efac;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --red-border: #fca5a5;
+            --wa: #16a34a;
+            --wa-dark: #15803d;
+            --shadow-soft: 0 4px 16px -6px rgba(45, 31, 20, 0.08);
+            --shadow-warm: 0 6px 18px -6px rgba(224, 154, 48, 0.45);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 22px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-outer);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.45;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            touch-action: manipulation;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== APP SHELL (PORTRAIT DEFAULT) ==================== */
+        .app-shell {
+            max-width: 480px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background: var(--bg-cream);
+            box-shadow: 0 0 36px rgba(45, 31, 20, 0.12);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* ==================== HEADER (TANPA TOMBOL KALKULATOR / SIMPAN) ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 250, 240, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1.5px solid var(--border);
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--amber);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-warm);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+
+        /* Navigasi Top Header (Khusus Landscape) */
+        .top-nav {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .top-nav-btn {
+            min-height: 38px;
+            padding: 0 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .top-nav-btn.active {
+            background: var(--text);
+            color: var(--amber);
+        }
+
+        .nav-badge {
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--amber);
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            flex: 1;
+            padding: 12px 14px calc(86px + var(--safe-bottom));
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card-warm {
+            background: #fff5e1;
+            border-color: #f0d098;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* ==================== TOMBOL & PANEL LACI PILIH CEPAT ==================== */
+        .drawer-toggle-btn {
+            min-height: 36px;
+            padding: 6px 11px;
+            border-radius: 12px;
+            background: var(--amber);
+            color: var(--text);
+            border: 1.5px solid var(--amber-dark);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px -4px rgba(224, 154, 48, 0.55);
+            flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .drawer-toggle-btn:hover {
+            background: var(--amber-mid);
+        }
+
+        .drawer-toggle-btn.open {
+            background: var(--text);
+            color: var(--amber);
+            border-color: var(--text);
+        }
+
+        .drawer-count-badge {
+            min-width: 20px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: rgba(45, 31, 20, 0.14);
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .drawer-toggle-btn.open .drawer-count-badge {
+            background: var(--amber);
+            color: var(--text);
+        }
+
+        .drawer-chevron {
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .drawer-toggle-btn.open .drawer-chevron {
+            transform: rotate(180deg);
+        }
+
+        .quick-drawer-panel {
+            margin: 0 0 12px;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1.5px solid #ecc98e;
+            box-shadow: inset 0 2px 6px rgba(45, 31, 20, 0.04);
+        }
+
+        .quick-drawer-panel.hidden {
+            display: none !important;
+            pointer-events: none !important;
+        }
+
+        .quick-drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 9px;
+            padding-bottom: 7px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .quick-drawer-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .drawer-close-btn {
+            min-height: 30px;
+            padding: 4px 10px;
+            border-radius: 9px;
+            background: var(--amber-soft);
+            border: 1px solid #ecc98e;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-close-btn:hover {
+            background: var(--amber);
+        }
+
+        /* ==================== STRIP INFO ATAS OPNAME (TANPA TOMBOL SIMPAN) ==================== */
+        .opname-strip {
+            background: var(--text);
+            color: #fffaf0;
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .strip-date {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #fffaf0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .strip-badge {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--amber);
+            color: var(--text);
+            font-size: 11.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ==================== TOMBOL ==================== */
+        .btn {
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+            text-align: center;
+        }
+
+        .btn-sm {
+            min-height: 38px;
+            padding: 7px 12px;
+            font-size: 12px;
+            border-radius: 11px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: var(--text);
+            box-shadow: var(--shadow-warm);
+        }
+
+        .btn-amber:hover {
+            background: var(--amber-mid);
+        }
+
+        .btn-espresso {
+            background: var(--text);
+            color: var(--amber);
+        }
+
+        .btn-espresso:hover {
+            background: #402c1c;
+        }
+
+        .btn-soft {
+            background: var(--amber-soft);
+            color: var(--text);
+            border: 1.5px solid #ecc98e;
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-wa {
+            background: var(--wa);
+            color: #ffffff;
+            box-shadow: 0 6px 16px -6px rgba(22, 163, 74, 0.5);
+        }
+
+        .btn-wa:hover {
+            background: var(--wa-dark);
+        }
+
+        .btn-danger {
+            background: var(--red-bg);
+            color: var(--red);
+            border: 1.5px solid var(--red-border);
+        }
+
+        .btn-danger-armed {
+            background: var(--red);
+            color: #ffffff;
+            border: 1.5px solid var(--red);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        /* ==================== FORM INPUT ==================== */
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+        }
+
+        .form-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-input:focus, .form-input.target-active {
+            border-color: var(--amber-dark);
+            box-shadow: 0 0 0 3px rgba(255, 189, 89, 0.35);
+        }
+
+        .input-preview {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber-dark);
+            margin-top: 3px;
+            min-height: 15px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .search-input {
+            padding-left: 38px;
+            padding-right: 38px;
+            background: var(--bg-cream);
+            font-weight: 600;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==================== KOMPONEN ANGKA CEPAT (BUKAN KALKULATOR) ==================== */
+        .quickpad-box {
+            margin: 10px 0 12px;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            background: var(--bg-cream);
+            border: 1.5px solid #edd6ad;
+        }
+
+        .quickpad-targets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+
+        .target-pill {
+            min-height: 32px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .target-pill.active {
+            background: var(--amber);
+            border-color: var(--amber-dark);
+            color: var(--text);
+            font-weight: 800;
+        }
+
+        .quickpad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .qp-key {
+            min-height: 46px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 0 rgba(45, 31, 20, 0.05);
+        }
+
+        .qp-key:hover {
+            background: var(--amber-soft);
+            border-color: var(--amber);
+        }
+
+        .qp-key.zeros {
+            background: var(--amber-soft);
+            border-color: #ebc07a;
+            color: #8a5108;
+            font-size: 16px;
+        }
+
+        .quickpad-utils {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 7px;
+        }
+
+        .qp-util {
+            min-height: 40px;
+            border-radius: 11px;
+            font-size: 12.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .qp-back {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .qp-clear {
+            background: var(--red-bg);
+            border: 1.5px solid var(--red-border);
+            color: var(--red);
+        }
+
+        /* ==================== PILIH CEPAT (22 CHIP TANPA KATEGORI) ==================== */
+        .preset-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .preset-chip {
+            min-height: 38px;
+            padding: 6px 11px;
+            border-radius: 12px;
+            background: var(--bg-cream);
+            border: 1.5px solid #edd6ad;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .preset-chip:hover {
+            background: var(--amber);
+            border-color: var(--amber-dark);
+        }
+
+        .preset-chip.in-list {
+            background: var(--amber-soft);
+            border-color: var(--amber-dark);
+        }
+
+        .chip-price {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .chip-qty {
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--text);
+            color: var(--amber);
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==================== DAFTAR BARANG KELUAR (TANPA BADGE KATEGORI) ==================== */
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            transition: border-color 0.18s, background 0.18s;
+        }
+
+        .item-card.has-qty {
+            border-color: var(--amber);
+            background: #fffcf5;
+        }
+
+        .item-card.editing {
+            border-color: var(--amber-dark);
+            background: #fff5e1;
+            box-shadow: 0 0 0 3px rgba(255, 189, 89, 0.3);
+        }
+
+        .item-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .item-meta {
+            margin-top: 3px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+        }
+
+        .item-meta strong {
+            color: var(--text);
+        }
+
+        .stock-warn {
+            color: var(--red);
+            font-weight: 800;
+        }
+
+        .item-mini-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn-danger {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .item-bottom {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .subtotal-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .subtotal-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--bg-cream);
+            padding: 3px;
+            border-radius: 12px;
+            border: 1.5px solid #edd6ad;
+        }
+
+        .step-btn {
+            width: 42px;
+            height: 40px;
+            border-radius: 9px;
+            font-size: 20px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .step-minus {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .step-plus {
+            background: var(--amber);
+            color: var(--text);
+        }
+
+        .step-input {
+            width: 46px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            outline: none;
+        }
+
+        /* ==================== MENU 2: OMSET ==================== */
+        .omset-hero {
+            background: linear-gradient(135deg, #ffbd59 0%, #f5a623 100%);
+            color: var(--text);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-warm);
+        }
+
+        .omset-hero-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(45, 31, 20, 0.78);
+        }
+
+        .omset-hero-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.15;
+            margin-top: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .stat-box {
+            background: var(--bg-cream);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+        }
+
+        .stat-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .stat-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text);
+            margin-top: 2px;
+        }
+
+        .laba-box {
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            background: var(--green-bg);
+            border: 1.5px solid var(--green-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .laba-box.minus {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+        }
+
+        .laba-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+
+        .laba-box.minus .laba-label {
+            color: var(--red);
+        }
+
+        .laba-val {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .laba-box.minus .laba-val {
+            color: var(--red);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: #efe2c8;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--amber);
+            transition: width 0.25s ease;
+        }
+
+        .progress-fill.done {
+            background: var(--green);
+        }
+
+        .breakdown-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .breakdown-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        /* ==================== KALKULATOR RUPIAH (KHUSUS MENU OMSET) ==================== */
+        .calc-display {
+            background: var(--text);
+            color: #fffaf0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: right;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .calc-expr {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255, 250, 240, 0.65);
+            min-height: 18px;
+            word-break: break-all;
+        }
+
+        .calc-res {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--amber);
+            line-height: 1.15;
+            word-break: break-all;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+
+        .c-key {
+            min-height: 50px;
+            border-radius: 12px;
+            background: var(--bg-cream);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .c-key:hover {
+            background: #f5ebd8;
+        }
+
+        .c-key.op {
+            background: #f4e5c8;
+            border-color: #e4c99c;
+            font-size: 20px;
+        }
+
+        .c-key.clear {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .c-key.zeros {
+            background: var(--amber-soft);
+            border-color: #ebc07a;
+            color: #8a5108;
+            font-size: 16px;
+        }
+
+        .c-key.eq {
+            background: var(--amber);
+            border-color: var(--amber-dark);
+            color: var(--text);
+            font-size: 22px;
+            box-shadow: var(--shadow-warm);
+        }
+
+        /* ==================== MENU 3: RIWAYAT ==================== */
+        .acc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .wa-preview {
+            background: var(--bg-cream);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: var(--text);
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .history-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+
+        .history-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-date {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .history-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .pill-status {
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .pill-green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .pill-red {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .history-detail {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-cream);
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: var(--radius-md);
+            background: var(--bg-cream);
+            border: 1.5px dashed #e2cda8;
+            color: var(--text-muted);
+            font-size: 12.5px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        /* ==================== BOTTOM NAVIGATION (PORTRAIT ONLY) ==================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 35;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1.5px solid var(--border);
+            padding: 6px 10px calc(6px + var(--safe-bottom));
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            box-shadow: 0 -6px 20px -8px rgba(45, 31, 20, 0.14);
+        }
+
+        .bottom-nav-btn {
+            min-height: 52px;
+            border-radius: 14px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            position: relative;
+        }
+
+        .bottom-nav-btn.active {
+            background: var(--amber-soft);
+            color: var(--text);
+            font-weight: 800;
+        }
+
+        .bottom-nav-btn .nav-badge {
+            position: absolute;
+            top: 4px;
+            right: calc(50% - 22px);
+        }
+
+        /* ==================== TOAST (POINTER-EVENTS: NONE) ==================== */
+        .toast-wrap {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            pointer-events: none;
+            width: calc(100% - 28px);
+            max-width: 380px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .toast-msg {
+            background: var(--text);
+            color: #fffaf0;
+            border: 1.5px solid var(--amber);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(45, 31, 20, 0.28);
+            pointer-events: none;
+        }
+
+        /* ==================== RESPONSIVE: LANDSCAPE & DESKTOP ==================== */
+        @media (min-width: 760px), (orientation: landscape) and (min-width: 680px) {
+            .app-shell {
+                max-width: 1180px;
+                min-height: 100vh;
+            }
+
+            .top-nav {
+                display: flex;
+            }
+
+            .bottom-nav {
+                display: none !important;
+            }
+
+            .main-content {
+                padding: 16px 20px 28px;
+            }
+
+            .cols-2-opname {
+                display: grid;
+                grid-template-columns: 5fr 7fr;
+                gap: 16px;
+                align-items: start;
+            }
+
+            .cols-2-omset {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 16px;
+                align-items: start;
+            }
+
+            .cols-2-riwayat {
+                display: grid;
+                grid-template-columns: 5fr 7fr;
+                gap: 16px;
+                align-items: start;
+            }
+
+            .sticky-col {
+                position: sticky;
+                top: 78px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- ==================== HEADER ATAS (HANYA BRAND & TAB LANDSCAPE) ==================== -->
+        <header class="app-header">
+            <div class="brand-wrap">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">Kedai Sore; Sor Talok</div>
+                    <div class="brand-subtitle">Stock Opname Harian</div>
+                </div>
+            </div>
+
+            <nav class="top-nav" aria-label="Navigasi Utama">
+                <button type="button" class="top-nav-btn active" data-tab="opname" onclick="window.switchTab('opname')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/>
+                    </svg>
+                    <span>Opname</span>
+                </button>
+                <button type="button" class="top-nav-btn" data-tab="omset" onclick="window.switchTab('omset')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"/>
+                    </svg>
+                    <span>Omset</span>
+                </button>
+                <button type="button" class="top-nav-btn" data-tab="riwayat" onclick="window.switchTab('riwayat')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Riwayat</span>
+                    <span class="nav-badge" id="top-history-badge">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+
+            <!-- =================================================================
+                 MENU 1: OPNAME (TANPA KATEGORI, TANPA KALKULATOR, 1 TOMBOL SIMPAN)
+                 ================================================================= -->
+            <section id="tab-opname" aria-label="Menu Opname">
+                <div class="cols-2-opname">
+                    <!-- Kolom Kiri -->
+                    <div class="stack">
+                        <!-- Strip Info Atas (HANYA Tanggal & Total Keluar) -->
+                        <div class="opname-strip">
+                            <span class="strip-date" id="opname-date-label"></span>
+                            <span class="strip-badge" id="strip-total-badge">Total Keluar: 0 pcs</span>
+                        </div>
+
+                        <!-- Card Tambah Barang + Komponen Angka Cepat -->
+                        <div class="card card-warm">
+                            <div class="card-head" style="align-items:center;">
+                                <div>
+                                    <div class="card-title">Tambah Barang</div>
+                                    <div class="card-subtitle">Catat barang keluar secara fleksibel</div>
+                                </div>
+                                <button type="button" id="btn-toggle-quick-drawer" class="drawer-toggle-btn" aria-expanded="false" aria-controls="quick-drawer-panel" onclick="window.toggleQuickDrawer()">
+                                    <span>Pilih Cepat</span>
+                                    <span class="drawer-count-badge">22</span>
+                                    <svg class="drawer-chevron" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Panel Laci Pilih Cepat (Default: Tertutup) -->
+                            <div id="quick-drawer-panel" class="quick-drawer-panel hidden" role="region" aria-label="Laci Pilih Cepat">
+                                <div class="quick-drawer-head">
+                                    <span class="quick-drawer-title">Pilih Cepat (22 menu)</span>
+                                    <button type="button" class="drawer-close-btn" onclick="window.closeQuickDrawer()">Tutup</button>
+                                </div>
+                                <div class="preset-wrap" id="preset-grid"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="add-name">Nama Barang</label>
+                                <input type="text" id="add-name" class="form-input" placeholder="Contoh: Nasi Kucing, Gorengan...">
+                            </div>
+
+                            <div class="grid-2">
+                                <div>
+                                    <label class="form-label" for="add-price">Harga Jual (Rp)</label>
+                                    <input type="text" id="add-price" class="form-input target-active" inputmode="numeric" placeholder="0" onclick="window.setQuickTarget('addPrice')" oninput="window.handleManualNumberInput(this, 'addPrice')">
+                                    <div class="input-preview" id="add-price-preview"></div>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="add-stock">Stok Awal (opsional)</label>
+                                    <input type="text" id="add-stock" class="form-input" inputmode="numeric" placeholder="Bebas" onclick="window.setQuickTarget('addStock')" oninput="window.handleManualNumberInput(this, 'addStock')">
+                                    <div class="input-preview" id="add-stock-preview"></div>
+                                </div>
+                            </div>
+
+                            <!-- Komponen Angka Cepat (BUKAN kalkulator aritmatika) -->
+                            <div class="quickpad-box">
+                                <div class="quickpad-targets">
+                                    <button type="button" class="target-pill active" id="pill-addPrice" onclick="window.setQuickTarget('addPrice')">Isi Harga Jual</button>
+                                    <button type="button" class="target-pill" id="pill-addStock" onclick="window.setQuickTarget('addStock')">Isi Stok Awal</button>
+                                    <button type="button" class="target-pill hidden" id="pill-editItem" onclick="window.setQuickTarget('editItem')">Edit Item</button>
+                                </div>
+
+                                <div class="quickpad-grid">
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('1')">1</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('2')">2</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('3')">3</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('4')">4</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('5')">5</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('6')">6</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('7')">7</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('8')">8</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('9')">9</button>
+                                    <button type="button" class="qp-key" onclick="window.pressQuickDigit('0')">0</button>
+                                    <button type="button" class="qp-key zeros" onclick="window.pressQuickDigit('00')">00</button>
+                                    <button type="button" class="qp-key zeros" onclick="window.pressQuickDigit('000')">000</button>
+                                </div>
+
+                                <div class="quickpad-utils">
+                                    <button type="button" class="qp-util qp-back" onclick="window.pressQuickBackspace()">⌫ Hapus</button>
+                                    <button type="button" class="qp-util qp-clear" onclick="window.pressQuickClear()">C Bersihkan</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-espresso btn-full" onclick="window.addItem()">
+                                + Tambah ke Daftar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan -->
+                    <div class="stack">
+                        <!-- Card Daftar Barang Keluar -->
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Daftar Barang Keluar</div>
+                                <span class="card-subtitle" id="items-count-label">0 barang</span>
+                            </div>
+
+                            <div class="search-wrap" style="margin-bottom:10px;">
+                                <span class="search-icon" aria-hidden="true">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17.5 10.5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                    </svg>
+                                </span>
+                                <input type="text" id="search-input" class="form-input search-input" placeholder="Cari nama barang...">
+                                <button type="button" id="search-clear-btn" class="search-clear hidden" onclick="window.clearSearch()" aria-label="Hapus pencarian">✕</button>
+                            </div>
+
+                            <div class="items-list" id="items-list"></div>
+                        </div>
+
+                        <!-- Card Aksi Akhir Hari (SATU-SATUNYA TOMBOL SIMPAN DI MENU OPNAME) -->
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Aksi Akhir Hari</div>
+                            </div>
+                            <div class="stack" style="gap:8px;">
+                                <button type="button" class="btn btn-amber btn-full" onclick="window.saveToHistory()">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                                    </svg>
+                                    <span>Simpan ke Riwayat</span>
+                                </button>
+                                <div class="grid-2">
+                                    <button type="button" id="btn-reset-counts" class="btn btn-soft btn-sm" onclick="window.handleResetCounts()">Reset Angka Keluar</button>
+                                    <button type="button" id="btn-clear-list" class="btn btn-danger btn-sm" onclick="window.handleClearList()">Kosongkan Daftar</button>
+                                </div>
+                                <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px;">
+                                    Salin rekapan WhatsApp tersedia di menu <strong>Riwayat</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 MENU 2: OMSET (RINGKASAN & KALKULATOR RUPIAH)
+                 ================================================================= -->
+            <section id="tab-omset" class="hidden" aria-label="Menu Omset">
+                <div class="cols-2-omset">
+                    <!-- Kolom Kiri -->
+                    <div class="stack">
+                        <div class="omset-hero">
+                            <div class="omset-hero-label">Total Perkiraan Omset</div>
+                            <div class="omset-hero-value" id="omset-total-display">Rp 0</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Modal Awal &amp; Estimasi</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="modal-awal-input">Modal Awal (Rp)</label>
+                                <input type="number" id="modal-awal-input" class="form-input" inputmode="numeric" min="0" step="1000" placeholder="0">
+                                <div class="input-preview" id="modal-awal-preview">Rp 0</div>
+                            </div>
+
+                            <div class="grid-2" style="margin-bottom:10px;">
+                                <div class="stat-box">
+                                    <div class="stat-label">Total Pcs Keluar</div>
+                                    <div class="stat-val" id="omset-total-pcs">0 pcs</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Jenis Terjual</div>
+                                    <div class="stat-val" id="omset-jenis-terjual">0 jenis</div>
+                                </div>
+                            </div>
+
+                            <div class="laba-box" id="omset-laba-box" style="margin-bottom:12px;">
+                                <div>
+                                    <div class="laba-label" id="omset-laba-label">Estimasi Laba Bersih</div>
+                                    <div class="card-subtitle" id="omset-laba-desc">Omset dikurangi modal awal</div>
+                                </div>
+                                <div class="laba-val" id="omset-laba-val">Rp 0</div>
+                            </div>
+
+                            <div>
+                                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;">
+                                    <span id="omset-progress-text">Progres Balik Modal: 0%</span>
+                                    <span id="omset-progress-target" style="color:var(--text-muted);">Modal: Rp 0</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="omset-progress-fill" style="width:0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rincian Omset per Barang (TANPA RINCIAN KATEGORI) -->
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Rincian Omset per Barang</div>
+                                <span class="card-subtitle">Terbesar ke terkecil</span>
+                            </div>
+                            <div id="omset-breakdown-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kalkulator Rupiah -->
+                    <div class="sticky-col">
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Kalkulator Rupiah</div>
+                                <span class="card-subtitle">Aman tanpa eval()</span>
+                            </div>
+
+                            <div class="calc-display">
+                                <div class="calc-expr" id="calc-expr"></div>
+                                <div class="calc-res" id="calc-res">Rp 0</div>
+                            </div>
+
+                            <div class="calc-grid">
+                                <button type="button" class="c-key clear" onclick="window.calcPress('C')">C</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('BS')" aria-label="Hapus">⌫</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('/')">÷</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('*')">×</button>
+
+                                <button type="button" class="c-key" onclick="window.calcPress('7')">7</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('8')">8</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('9')">9</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('-')">−</button>
+
+                                <button type="button" class="c-key" onclick="window.calcPress('4')">4</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('5')">5</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('6')">6</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('+')">+</button>
+
+                                <button type="button" class="c-key" onclick="window.calcPress('1')">1</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('2')">2</button>
+                                <button type="button" class="c-key" onclick="window.calcPress('3')">3</button>
+                                <button type="button" class="c-key eq" onclick="window.calcPress('=')">=</button>
+
+                                <button type="button" class="c-key" onclick="window.calcPress('0')">0</button>
+                                <button type="button" class="c-key zeros" onclick="window.calcPress('00')">00</button>
+                                <button type="button" class="c-key zeros" onclick="window.calcPress('000')">000</button>
+                                <button type="button" class="c-key op" onclick="window.calcPress('.')">.</button>
+                            </div>
+
+                            <button type="button" class="btn btn-amber btn-full" style="margin-top:10px;" onclick="window.useCalcAsModal()">
+                                → Gunakan sebagai Modal Awal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 MENU 3: RIWAYAT (PUSAT SALIN REKAPAN WA)
+                 ================================================================= -->
+            <section id="tab-riwayat" class="hidden" aria-label="Menu Riwayat">
+                <div class="cols-2-riwayat">
+                    <!-- Kolom Kiri -->
+                    <div class="stack">
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Akumulasi Riwayat</div>
+                            </div>
+                            <div class="acc-grid">
+                                <div class="stat-box">
+                                    <div class="stat-label">Total Rekap</div>
+                                    <div class="stat-val" id="acc-count">0</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Total Omset</div>
+                                    <div class="stat-val" style="font-size:15px;" id="acc-omset">Rp 0</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Total Modal</div>
+                                    <div class="stat-val" style="font-size:15px;" id="acc-modal">Rp 0</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Estimasi Laba</div>
+                                    <div class="stat-val" style="font-size:15px;" id="acc-laba">Rp 0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-warm">
+                            <div class="card-head">
+                                <div>
+                                    <div class="card-title">Draft Hari Ini (Total Transaksi)</div>
+                                    <div class="card-subtitle" id="draft-date-label"></div>
+                                </div>
+                                <span class="pill-status" style="background:var(--amber);color:var(--text);" id="draft-pcs-pill">0 pcs</span>
+                            </div>
+
+                            <div class="grid-2" style="margin-bottom:8px;">
+                                <div class="stat-box" style="background:var(--surface);">
+                                    <div class="stat-label">Modal Awal</div>
+                                    <div class="stat-val" style="font-size:14.5px;" id="draft-modal-val">Rp 0</div>
+                                </div>
+                                <div class="stat-box" style="background:var(--surface);">
+                                    <div class="stat-label">Perkiraan Omset</div>
+                                    <div class="stat-val" style="font-size:14.5px;" id="draft-omset-val">Rp 0</div>
+                                </div>
+                            </div>
+
+                            <div class="laba-box" id="draft-laba-box" style="margin-bottom:10px;padding:9px 12px;">
+                                <span class="laba-label" id="draft-laba-label">Estimasi Laba</span>
+                                <span class="laba-val" style="font-size:16px;" id="draft-laba-val">Rp 0</span>
+                            </div>
+
+                            <pre class="wa-preview" id="draft-wa-preview"></pre>
+
+                            <button type="button" class="btn btn-wa btn-full" onclick="window.copyDraftWA()">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
+                                <span>Salin Rekapan WA</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan -->
+                    <div class="stack">
+                        <div class="card">
+                            <div class="card-head">
+                                <div class="card-title">Riwayat Tersimpan</div>
+                                <button type="button" id="btn-del-all-history" class="btn btn-danger btn-sm hidden" onclick="window.handleDeleteAllHistory()">Hapus Semua Riwayat</button>
+                            </div>
+                            <div class="stack" id="history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== BOTTOM NAV (PORTRAIT ONLY) ==================== -->
+        <nav class="bottom-nav" aria-label="Navigasi Bawah">
+            <button type="button" class="bottom-nav-btn active" data-tab="opname" onclick="window.switchTab('opname')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/>
+                </svg>
+                <span>Opname</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-tab="omset" onclick="window.switchTab('omset')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"/>
+                </svg>
+                <span>Omset</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-tab="riwayat" onclick="window.switchTab('riwayat')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Riwayat</span>
+                <span class="nav-badge" id="bottom-history-badge">0</span>
+            </button>
+        </nav>
+
+        <!-- ==================== TOAST NOTIFICATION ==================== -->
+        <div id="toast-wrap" class="toast-wrap hidden" aria-live="polite">
+            <div class="toast-msg" id="toast-msg">Notifikasi</div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =================================================================
+            // 1. SAFE STORAGE (TRY/CATCH + FALLBACK MEMORI)
+            // =================================================================
+            var memoryStore = {};
+            var safeStorage = {
+                get: function (key, fallback) {
+                    try {
+                        var raw = window.localStorage.getItem(key);
+                        if (raw === null || raw === undefined) {
+                            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+                        }
+                        return JSON.parse(raw);
+                    } catch (e) {
+                        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+                    }
+                },
+                set: function (key, val) {
+                    memoryStore[key] = val;
+                    try {
+                        window.localStorage.setItem(key, JSON.stringify(val));
+                    } catch (e) {
+                        // fallback memori tetap aktif
+                    }
+                },
+                remove: function (key) {
+                    delete memoryStore[key];
+                    try {
+                        window.localStorage.removeItem(key);
+                    } catch (e) {
+                        // fallback memori tetap aktif
+                    }
+                }
+            };
+
+            var STORAGE_KEY = 'kedai_sore_stock_opname_v4';
+
+            // =================================================================
+            // 2. DATA 22 ITEM PILIH CEPAT (TANPA KATEGORI)
+            // =================================================================
+            var QUICK_ITEMS = [
+                { name: 'Pecel', price: 2500 },
+                { name: 'Nasi', price: 3000 },
+                { name: 'Bakmi', price: 2500 },
+                { name: 'Sate Telur Puyuh', price: 3000 },
+                { name: 'Baceman', price: 1000 },
+                { name: 'Gorengan', price: 2000 },
+                { name: 'Sate Usus', price: 2000 },
+                { name: 'Kopi Kapal Api Spesial Mix', price: 4000 },
+                { name: 'Kopi Hitam Pait', price: 3000 },
+                { name: 'Kopi ABC Plus Gula', price: 3000 },
+                { name: 'Kopi ABC Susu', price: 4000 },
+                { name: 'Good Day', price: 4000 },
+                { name: 'Es Good Day', price: 5000 },
+                { name: 'Good Day Cappucino', price: 5000 },
+                { name: 'Chocolatos', price: 5000 },
+                { name: 'Drink Beng2', price: 5000 },
+                { name: 'Pop Ice', price: 5000 },
+                { name: 'Teh Panas', price: 3000 },
+                { name: 'Es Teh', price: 4000 },
+                { name: 'Jeruk Panas', price: 3000 },
+                { name: 'Es Jeruk', price: 4000 },
+                { name: 'Es Lemon Tea', price: 5000 }
+            ];
+
+            // =================================================================
+            // 3. STATE APLIKASI
+            // =================================================================
+            var saved = safeStorage.get(STORAGE_KEY, null);
+            var state = {
+                items: (saved && Array.isArray(saved.items)) ? saved.items : [],
+                modalAwal: (saved && Number(saved.modalAwal) > 0) ? Number(saved.modalAwal) : 0,
+                history: (saved && Array.isArray(saved.history)) ? saved.history : []
+            };
+
+            function saveState() {
+                safeStorage.set(STORAGE_KEY, state);
+            }
+
+            var activeTab = 'opname';
+            var searchQuery = '';
+            var editingId = null;
+            var quickDrawerOpen = false;
+            var quickTarget = 'addPrice'; // 'addPrice' | 'addStock' | 'editPrice' | 'editStock'
+            var lastEditTarget = 'editPrice';
+            var expandedHistory = {};
+            var toastTimer = null;
+
+            // Konfirmasi 2-klik
+            var armed = { resetCounts: false, clearList: false, delAllHist: false, delHistId: null };
+            var armedTimers = {};
+
+            // State Kalkulator Menu Omset
+            var calcExpr = '';
+            var calcResult = 0;
+            var calcError = false;
+            var calcJustEq = false;
+
+            // =================================================================
+            // 4. HELPER UMUM
+            // =================================================================
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function formatRupiah(num) {
+                var n = Number(num) || 0;
+                var abs = Math.round(Math.abs(n)).toLocaleString('id-ID');
+                return (n < 0 ? '-Rp ' : 'Rp ') + abs;
+            }
+
+            function formatNumStr(str) {
+                var digits = String(str || '').replace(/\D/g, '');
+                if (!digits) return '';
+                return Number(digits).toLocaleString('id-ID');
+            }
+
+            function getTodayStr() {
+                return new Date().toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            }
+
+            function getTodayKey() {
+                var now = new Date();
+                var y = now.getFullYear();
+                var m = String(now.getMonth() + 1).padStart(2, '0');
+                var d = String(now.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + d;
+            }
+
+            function showToast(msg, isError) {
+                var wrap = document.getElementById('toast-wrap');
+                var el = document.getElementById('toast-msg');
+                if (!wrap || !el) return;
+                el.textContent = (isError ? '⚠ ' : '✓ ') + msg;
+                wrap.classList.remove('hidden');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    wrap.classList.add('hidden');
+                }, 2200);
+            }
+
+            function copyText(text, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast(successMsg);
+                    }).catch(function () {
+                        fallbackCopy(text, successMsg);
+                    });
+                } else {
+                    fallbackCopy(text, successMsg);
+                }
+            }
+
+            function fallbackCopy(text, successMsg) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                try {
+                    var ok = document.execCommand('copy');
+                    if (ok) showToast(successMsg);
+                    else showToast('Gagal menyalin teks.', true);
+                } catch (e) {
+                    showToast('Gagal menyalin teks.', true);
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
+
+            function getSummary() {
+                var totalPcs = 0;
+                var totalOmset = 0;
+                var jenisTerjual = 0;
+                for (var i = 0; i < state.items.length; i++) {
+                    var it = state.items[i];
+                    var qty = Number(it.outQty) || 0;
+                    var price = Number(it.price) || 0;
+                    totalPcs += qty;
+                    totalOmset += qty * price;
+                    if (qty > 0) jenisTerjual++;
+                }
+                var laba = totalOmset - state.modalAwal;
+                return { totalPcs: totalPcs, totalOmset: totalOmset, jenisTerjual: jenisTerjual, laba: laba };
+            }
+
+            // =================================================================
+            // 5. NAVIGASI 3 TAB
+            // =================================================================
+            window.switchTab = function (tab) {
+                activeTab = tab;
+                var tabs = ['opname', 'omset', 'riwayat'];
+                for (var i = 0; i < tabs.length; i++) {
+                    var el = document.getElementById('tab-' + tabs[i]);
+                    if (el) el.classList.toggle('hidden', tabs[i] !== tab);
+                }
+                var btns = document.querySelectorAll('[data-tab]');
+                for (var j = 0; j < btns.length; j++) {
+                    btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tab);
+                }
+                renderAll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            function updateBadges() {
+                var c = state.history.length;
+                var t = document.getElementById('top-history-badge');
+                var b = document.getElementById('bottom-history-badge');
+                if (t) t.textContent = c;
+                if (b) b.textContent = c;
+            }
+
+            // =================================================================
+            // 6. KOMPONEN ANGKA CEPAT (1-9, 0, 00, 000) — TANPA ARITMATIKA
+            // =================================================================
+            function getTargetInputEl(target) {
+                if (target === 'addPrice') return document.getElementById('add-price');
+                if (target === 'addStock') return document.getElementById('add-stock');
+                if (target === 'editPrice' && editingId) return document.getElementById('edit-price-' + editingId);
+                if (target === 'editStock' && editingId) return document.getElementById('edit-stock-' + editingId);
+                return document.getElementById('add-price');
+            }
+
+            function syncQuickTargetUI() {
+                var pillP = document.getElementById('pill-addPrice');
+                var pillS = document.getElementById('pill-addStock');
+                var pillE = document.getElementById('pill-editItem');
+                var inP = document.getElementById('add-price');
+                var inS = document.getElementById('add-stock');
+
+                if (pillP) pillP.classList.toggle('active', quickTarget === 'addPrice');
+                if (pillS) pillS.classList.toggle('active', quickTarget === 'addStock');
+                if (pillE) {
+                    pillE.classList.toggle('hidden', !editingId);
+                    var isEdit = (quickTarget === 'editPrice' || quickTarget === 'editStock');
+                    pillE.classList.toggle('active', isEdit);
+                    pillE.textContent = quickTarget === 'editStock' ? 'Edit Stok' : 'Edit Harga';
+                }
+
+                if (inP) inP.classList.toggle('target-active', quickTarget === 'addPrice');
+                if (inS) inS.classList.toggle('target-active', quickTarget === 'addStock');
+                if (editingId) {
+                    var ep = document.getElementById('edit-price-' + editingId);
+                    var es = document.getElementById('edit-stock-' + editingId);
+                    if (ep) ep.classList.toggle('target-active', quickTarget === 'editPrice');
+                    if (es) es.classList.toggle('target-active', quickTarget === 'editStock');
+                }
+            }
+
+            function updateNumberPreviews() {
+                var ap = document.getElementById('add-price');
+                var as = document.getElementById('add-stock');
+                var apPrev = document.getElementById('add-price-preview');
+                var asPrev = document.getElementById('add-stock-preview');
+
+                if (ap && apPrev) {
+                    var v = ap.value.replace(/\D/g, '');
+                    apPrev.textContent = v ? formatRupiah(Number(v)) : '';
+                }
+                if (as && asPrev) {
+                    var sv = as.value.replace(/\D/g, '');
+                    asPrev.textContent = (sv && Number(sv) > 0) ? (Number(sv).toLocaleString('id-ID') + ' pcs') : 'Tidak dibatasi';
+                }
+            }
+
+            window.setQuickTarget = function (target) {
+                if (target === 'editItem') {
+                    target = lastEditTarget;
+                }
+                if ((target === 'editPrice' || target === 'editStock') && !editingId) {
+                    quickTarget = 'addPrice';
+                } else {
+                    quickTarget = target;
+                    if (target === 'editPrice' || target === 'editStock') lastEditTarget = target;
+                }
+                syncQuickTargetUI();
+            };
+
+            window.handleManualNumberInput = function (el, target) {
+                var cleaned = String(el.value || '').replace(/\D/g, '').slice(0, 9);
+                cleaned = cleaned.replace(/^0+(?=\d)/, '');
+                if (el.value !== cleaned) el.value = cleaned;
+                quickTarget = target;
+                if (target === 'editPrice' || target === 'editStock') lastEditTarget = target;
+                syncQuickTargetUI();
+                updateNumberPreviews();
+            };
+
+            window.pressQuickDigit = function (digitStr) {
+                var el = getTargetInputEl(quickTarget);
+                if (!el) return;
+                var cur = String(el.value || '').replace(/\D/g, '');
+                if (cur === '' || cur === '0') {
+                    if (digitStr === '0' || digitStr === '00' || digitStr === '000') {
+                        el.value = '0';
+                    } else {
+                        el.value = digitStr.slice(0, 9);
+                    }
+                } else {
+                    el.value = (cur + digitStr).slice(0, 9);
+                }
+                updateNumberPreviews();
+            };
+
+            window.pressQuickBackspace = function () {
+                var el = getTargetInputEl(quickTarget);
+                if (!el) return;
+                var cur = String(el.value || '').replace(/\D/g, '');
+                el.value = cur.slice(0, -1);
+                updateNumberPreviews();
+            };
+
+            window.pressQuickClear = function () {
+                var el = getTargetInputEl(quickTarget);
+                if (!el) return;
+                el.value = '';
+                updateNumberPreviews();
+            };
+
+            // =================================================================
+            // 7. MENU 1: OPNAME (TAMBAH, PILIH CEPAT, DAFTAR, AKSI)
+            // =================================================================
+            window.addItem = function () {
+                var nameEl = document.getElementById('add-name');
+                var priceEl = document.getElementById('add-price');
+                var stockEl = document.getElementById('add-stock');
+
+                var name = nameEl.value.trim();
+                var price = parseInt(String(priceEl.value || '').replace(/\D/g, ''), 10);
+                var stockRaw = String(stockEl.value || '').replace(/\D/g, '');
+                var stock = (stockRaw === '' || Number(stockRaw) <= 0) ? 0 : parseInt(stockRaw, 10);
+
+                if (!name) {
+                    showToast('Isi nama barang terlebih dahulu.', true);
+                    nameEl.focus();
+                    return;
+                }
+                if (isNaN(price) || price <= 0) {
+                    showToast('Isi harga jual lebih dari 0.', true);
+                    quickTarget = 'addPrice';
+                    syncQuickTargetUI();
+                    return;
+                }
+
+                state.items.unshift({
+                    id: 'it-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    name: name,
+                    price: price,
+                    initialStock: stock,
+                    outQty: 0
+                });
+
+                nameEl.value = '';
+                priceEl.value = '';
+                stockEl.value = '';
+                quickTarget = 'addPrice';
+                saveState();
+                renderAll();
+                showToast('"' + name + '" ditambahkan.');
+            };
+
+            window.clickPreset = function (idx) {
+                var p = QUICK_ITEMS[idx];
+                if (!p) return;
+
+                var existing = null;
+                for (var i = 0; i < state.items.length; i++) {
+                    if (state.items[i].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[i].price) === p.price) {
+                        existing = state.items[i];
+                        break;
+                    }
+                }
+
+                if (existing) {
+                    existing.outQty = (Number(existing.outQty) || 0) + 1;
+                    saveState();
+                    renderAll();
+                    showToast(p.name + ' (+1 keluar)');
+                } else {
+                    state.items.unshift({
+                        id: 'it-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                        name: p.name,
+                        price: p.price,
+                        initialStock: 0,
+                        outQty: 1
+                    });
+                    saveState();
+                    renderAll();
+                    showToast(p.name + ' ditambahkan (1 pcs)');
+                }
+            };
+
+            window.changeQty = function (id, delta) {
+                for (var i = 0; i < state.items.length; i++) {
+                    if (state.items[i].id === id) {
+                        var next = (Number(state.items[i].outQty) || 0) + delta;
+                        state.items[i].outQty = next < 0 ? 0 : next;
+                        break;
+                    }
+                }
+                saveState();
+                renderAll();
+            };
+
+            window.setQtyDirect = function (id, val) {
+                var num = parseInt(String(val || '').replace(/\D/g, ''), 10);
+                if (isNaN(num) || num < 0) num = 0;
+                for (var i = 0; i < state.items.length; i++) {
+                    if (state.items[i].id === id) {
+                        state.items[i].outQty = num;
+                        break;
+                    }
+                }
+                saveState();
+                renderAll();
+            };
+
+            window.startEdit = function (id) {
+                editingId = id;
+                quickTarget = 'editPrice';
+                lastEditTarget = 'editPrice';
+                renderItemsList();
+                syncQuickTargetUI();
+            };
+
+            window.cancelEdit = function () {
+                editingId = null;
+                quickTarget = 'addPrice';
+                renderItemsList();
+                syncQuickTargetUI();
+            };
+
+            window.saveEdit = function (id) {
+                var nameEl = document.getElementById('edit-name-' + id);
+                var priceEl = document.getElementById('edit-price-' + id);
+                var stockEl = document.getElementById('edit-stock-' + id);
+                if (!nameEl || !priceEl || !stockEl) return;
+
+                var newName = nameEl.value.trim();
+                var newPrice = parseInt(String(priceEl.value || '').replace(/\D/g, ''), 10);
+                var stockRaw = String(stockEl.value || '').replace(/\D/g, '');
+                var newStock = (stockRaw === '' || Number(stockRaw) <= 0) ? 0 : parseInt(stockRaw, 10);
+
+                if (!newName || isNaN(newPrice) || newPrice <= 0) {
+                    showToast('Nama & harga jual harus valid.', true);
+                    return;
+                }
+
+                for (var i = 0; i < state.items.length; i++) {
+                    if (state.items[i].id === id) {
+                        state.items[i].name = newName;
+                        state.items[i].price = newPrice;
+                        state.items[i].initialStock = newStock;
+                        break;
+                    }
+                }
+                editingId = null;
+                quickTarget = 'addPrice';
+                saveState();
+                renderAll();
+                showToast('Perubahan disimpan.');
+            };
+
+            window.deleteItem = function (id) {
+                var targetName = '';
+                for (var i = 0; i < state.items.length; i++) {
+                    if (state.items[i].id === id) {
+                        targetName = state.items[i].name;
+                        break;
+                    }
+                }
+                state.items = state.items.filter(function (it) { return it.id !== id; });
+                if (editingId === id) {
+                    editingId = null;
+                    quickTarget = 'addPrice';
+                }
+                saveState();
+                renderAll();
+                showToast('"' + (targetName || 'Barang') + '" dihapus.');
+            };
+
+            window.toggleQuickDrawer = function () {
+                quickDrawerOpen = !quickDrawerOpen;
+                var panel = document.getElementById('quick-drawer-panel');
+                var btn = document.getElementById('btn-toggle-quick-drawer');
+                if (panel) panel.classList.toggle('hidden', !quickDrawerOpen);
+                if (btn) {
+                    btn.classList.toggle('open', quickDrawerOpen);
+                    btn.setAttribute('aria-expanded', quickDrawerOpen ? 'true' : 'false');
+                }
+            };
+
+            window.closeQuickDrawer = function () {
+                quickDrawerOpen = false;
+                var panel = document.getElementById('quick-drawer-panel');
+                var btn = document.getElementById('btn-toggle-quick-drawer');
+                if (panel) panel.classList.add('hidden');
+                if (btn) {
+                    btn.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            };
+
+            window.clearSearch = function () {
+                var inp = document.getElementById('search-input');
+                var clr = document.getElementById('search-clear-btn');
+                if (inp) inp.value = '';
+                searchQuery = '';
+                if (clr) clr.classList.add('hidden');
+                renderItemsList();
+            };
+
+            function renderPresets() {
+                var container = document.getElementById('preset-grid');
+                if (!container) return;
+                var html = '';
+                for (var i = 0; i < QUICK_ITEMS.length; i++) {
+                    var p = QUICK_ITEMS[i];
+                    var matchedQty = 0;
+                    for (var j = 0; j < state.items.length; j++) {
+                        if (state.items[j].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[j].price) === p.price) {
+                            matchedQty = Number(state.items[j].outQty) || 0;
+                            break;
+                        }
+                    }
+                    var inList = matchedQty > 0;
+                    var priceTxt = formatNumStr(p.price);
+                    html += '<button type="button" class="preset-chip ' + (inList ? 'in-list' : '') + '" onclick="window.clickPreset(' + i + ')">'
+                        + '<span>' + escapeHtml(p.name) + '</span>'
+                        + '<span class="chip-price">(' + priceTxt + ')</span>'
+                        + (inList ? '<span class="chip-qty">' + matchedQty + '</span>' : '')
+                        + '</button>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderItemsList() {
+                var container = document.getElementById('items-list');
+                var countLbl = document.getElementById('items-count-label');
+                if (!container) return;
+                if (countLbl) countLbl.textContent = state.items.length + ' barang';
+
+                if (state.items.length === 0) {
+                    container.innerHTML = '<div class="empty-state">'
+                        + '<strong>Daftar barang masih kosong</strong>'
+                        + '<span>Tambahkan barang dari form <b>Tambah Barang</b> atau ketuk salah satu chip di <b>Pilih Cepat</b>.</span>'
+                        + '</div>';
+                    return;
+                }
+
+                var filtered = searchQuery
+                    ? state.items.filter(function (it) { return it.name.toLowerCase().indexOf(searchQuery) !== -1; })
+                    : state.items;
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state">'
+                        + '<strong>Tidak ditemukan</strong>'
+                        + '<span>Tidak ada barang dengan nama "' + escapeHtml(searchQuery) + '".</span>'
+                        + '</div>';
+                    return;
+                }
+
+                var html = '';
+                for (var i = 0; i < filtered.length; i++) {
+                    var it = filtered[i];
+                    var qty = Number(it.outQty) || 0;
+                    var price = Number(it.price) || 0;
+                    var initStock = Number(it.initialStock) || 0;
+                    var sub = qty * price;
+
+                    if (editingId === it.id) {
+                        var stockVal = initStock > 0 ? String(initStock) : '';
+                        html += '<div class="item-card editing">'
+                            + '<div class="form-group"><label class="form-label">Nama Barang</label>'
+                            + '<input type="text" id="edit-name-' + it.id + '" class="form-input" value="' + escapeHtml(it.name) + '"></div>'
+                            + '<div class="grid-2" style="margin-bottom:10px;">'
+                            + '<div><label class="form-label">Harga (Rp)</label><input type="text" id="edit-price-' + it.id + '" class="form-input" inputmode="numeric" value="' + price + '" onclick="window.setQuickTarget(\'editPrice\')" oninput="window.handleManualNumberInput(this, \'editPrice\')"></div>'
+                            + '<div><label class="form-label">Stok Awal</label><input type="text" id="edit-stock-' + it.id + '" class="form-input" inputmode="numeric" value="' + stockVal + '" placeholder="Bebas" onclick="window.setQuickTarget(\'editStock\')" oninput="window.handleManualNumberInput(this, \'editStock\')"></div>'
+                            + '</div>'
+                            + '<div class="grid-2">'
+                            + '<button type="button" class="btn btn-outline btn-sm" onclick="window.cancelEdit()">Batal</button>'
+                            + '<button type="button" class="btn btn-espresso btn-sm" onclick="window.saveEdit(\'' + it.id + '\')">Simpan</button>'
+                            + '</div></div>';
+                        continue;
+                    }
+
+                    var stockInfo = '';
+                    if (initStock > 0) {
+                        var sisa = initStock - qty;
+                        stockInfo = '<span class="' + (sisa <= 0 ? 'stock-warn' : '') + '">Stok: ' + initStock + ' • Sisa: ' + sisa + '</span>';
+                    }
+
+                    html += '<div class="item-card ' + (qty > 0 ? 'has-qty' : '') + '">'
+                        + '<div class="item-top">'
+                        + '<div class="item-info">'
+                        + '<div class="item-name">' + escapeHtml(it.name) + '</div>'
+                        + '<div class="item-meta"><span><strong>' + formatRupiah(price) + '</strong></span>' + stockInfo + '</div>'
+                        + '</div>'
+                        + '<div class="item-mini-actions">'
+                        + '<button type="button" class="icon-btn" onclick="window.startEdit(\'' + it.id + '\')" aria-label="Edit">'
+                        + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>'
+                        + '</button>'
+                        + '<button type="button" class="icon-btn icon-btn-danger" onclick="window.deleteItem(\'' + it.id + '\')" aria-label="Hapus">'
+                        + '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>'
+                        + '</button>'
+                        + '</div></div>'
+                        + '<div class="item-bottom">'
+                        + '<div><span class="subtotal-label">Subtotal</span><span class="subtotal-val">' + formatRupiah(sub) + '</span></div>'
+                        + '<div class="stepper">'
+                        + '<button type="button" class="step-btn step-minus" onclick="window.changeQty(\'' + it.id + '\',-1)" aria-label="Kurangi">−</button>'
+                        + '<input type="number" class="step-input" inputmode="numeric" min="0" value="' + qty + '" onchange="window.setQtyDirect(\'' + it.id + '\', this.value)" aria-label="Jumlah keluar">'
+                        + '<button type="button" class="step-btn step-plus" onclick="window.changeQty(\'' + it.id + '\',1)" aria-label="Tambah">+</button>'
+                        + '</div></div></div>';
+                }
+                container.innerHTML = html;
+            }
+
+            function renderOpname() {
+                var sum = getSummary();
+                var d = document.getElementById('opname-date-label');
+                var b = document.getElementById('strip-total-badge');
+                if (d) d.textContent = getTodayStr();
+                if (b) b.textContent = 'Total Keluar: ' + sum.totalPcs + ' pcs';
+                renderPresets();
+                renderItemsList();
+                syncQuickTargetUI();
+                updateNumberPreviews();
+            }
+
+            // Konfirmasi 2-klik: Reset Angka Keluar
+            window.handleResetCounts = function () {
+                if (state.items.length === 0) return;
+                var btn = document.getElementById('btn-reset-counts');
+                if (!armed.resetCounts) {
+                    armed.resetCounts = true;
+                    btn.className = 'btn btn-danger-armed btn-sm';
+                    btn.textContent = 'Klik Lagi: Reset 0';
+                    clearTimeout(armedTimers.rc);
+                    armedTimers.rc = setTimeout(function () {
+                        armed.resetCounts = false;
+                        btn.className = 'btn btn-soft btn-sm';
+                        btn.textContent = 'Reset Angka Keluar';
+                    }, 3000);
+                } else {
+                    armed.resetCounts = false;
+                    clearTimeout(armedTimers.rc);
+                    for (var i = 0; i < state.items.length; i++) state.items[i].outQty = 0;
+                    btn.className = 'btn btn-soft btn-sm';
+                    btn.textContent = 'Reset Angka Keluar';
+                    saveState();
+                    renderAll();
+                    showToast('Semua angka keluar direset ke 0.');
+                }
+            };
+
+            // Konfirmasi 2-klik: Kosongkan Daftar
+            window.handleClearList = function () {
+                if (state.items.length === 0) return;
+                var btn = document.getElementById('btn-clear-list');
+                if (!armed.clearList) {
+                    armed.clearList = true;
+                    btn.className = 'btn btn-danger-armed btn-sm';
+                    btn.textContent = 'Klik Lagi: Hapus Semua';
+                    clearTimeout(armedTimers.cl);
+                    armedTimers.cl = setTimeout(function () {
+                        armed.clearList = false;
+                        btn.className = 'btn btn-danger btn-sm';
+                        btn.textContent = 'Kosongkan Daftar';
+                    }, 3000);
+                } else {
+                    armed.clearList = false;
+                    clearTimeout(armedTimers.cl);
+                    state.items = [];
+                    editingId = null;
+                    quickTarget = 'addPrice';
+                    btn.className = 'btn btn-danger btn-sm';
+                    btn.textContent = 'Kosongkan Daftar';
+                    saveState();
+                    renderAll();
+                    showToast('Daftar barang dikosongkan.');
+                }
+            };
+
+            // =================================================================
+            // 8. MENU 2: OMSET & KALKULATOR ARITMATIKA AMAN (TANPA eval())
+            // =================================================================
+            function renderOmset() {
+                var sum = getSummary();
+                document.getElementById('omset-total-display').textContent = formatRupiah(sum.totalOmset);
+                document.getElementById('omset-total-pcs').textContent = sum.totalPcs + ' pcs';
+                document.getElementById('omset-jenis-terjual').textContent = sum.jenisTerjual + ' jenis';
+
+                var mInput = document.getElementById('modal-awal-input');
+                if (mInput && document.activeElement !== mInput) {
+                    mInput.value = state.modalAwal > 0 ? state.modalAwal : '';
+                }
+                document.getElementById('modal-awal-preview').textContent = formatRupiah(state.modalAwal);
+
+                var lBox = document.getElementById('omset-laba-box');
+                var lLbl = document.getElementById('omset-laba-label');
+                var lDesc = document.getElementById('omset-laba-desc');
+                var lVal = document.getElementById('omset-laba-val');
+                var isMinus = sum.laba < 0;
+                lBox.classList.toggle('minus', isMinus);
+                lLbl.textContent = isMinus ? 'Kurang Balik Modal' : 'Estimasi Laba Bersih';
+                lDesc.textContent = isMinus ? 'Omset belum menutup modal awal' : 'Omset dikurangi modal awal';
+                lVal.textContent = formatRupiah(sum.laba);
+
+                var pct = 0;
+                if (state.modalAwal > 0) pct = Math.round((sum.totalOmset / state.modalAwal) * 100);
+                else if (sum.totalOmset > 0) pct = 100;
+                document.getElementById('omset-progress-text').textContent = 'Progres Balik Modal: ' + pct + '%';
+                document.getElementById('omset-progress-target').textContent = 'Modal: ' + formatRupiah(state.modalAwal);
+                var pFill = document.getElementById('omset-progress-fill');
+                pFill.style.width = Math.min(100, Math.max(0, pct)) + '%';
+                pFill.classList.toggle('done', pct >= 100 && (state.modalAwal > 0 || sum.totalOmset > 0));
+
+                // Rincian per barang tanpa kategori
+                var listEl = document.getElementById('omset-breakdown-list');
+                var sold = state.items.filter(function (it) { return (Number(it.outQty) || 0) > 0; });
+                sold.sort(function (a, b) { return (b.price * b.outQty) - (a.price * a.outQty); });
+
+                if (sold.length === 0) {
+                    listEl.innerHTML = '<div class="empty-state"><strong>Belum ada barang keluar</strong><span>Catat jumlah barang keluar di menu Opname untuk melihat rincian omset.</span></div>';
+                } else {
+                    var maxSub = sold[0].price * sold[0].outQty;
+                    var html = '';
+                    for (var i = 0; i < sold.length; i++) {
+                        var s = sold[i];
+                        var sub = s.price * s.outQty;
+                        var w = maxSub > 0 ? Math.max(4, Math.round((sub / maxSub) * 100)) : 0;
+                        html += '<div class="breakdown-item">'
+                            + '<div class="breakdown-row">'
+                            + '<span><b>' + escapeHtml(s.name) + '</b> <span style="color:var(--text-muted);font-size:11.5px;">(' + s.outQty + ' pcs)</span></span>'
+                            + '<strong>' + formatRupiah(sub) + '</strong>'
+                            + '</div>'
+                            + '<div class="progress-track" style="height:7px;"><div class="progress-fill" style="width:' + w + '%;"></div></div>'
+                            + '</div>';
+                    }
+                    listEl.innerHTML = html;
+                }
+            }
+
+            // Parser aritmatika sederhana tanpa eval()
+            function evalArithmetic(expr) {
+                var clean = String(expr || '').replace(/[+\-*/.]+$/, '');
+                if (!clean) return { error: false, value: 0 };
+
+                var tokens = clean.match(/(\d+(?:\.\d+)?|\.\d+|[+\-*/])/g);
+                if (!tokens || tokens.length === 0) return { error: false, value: 0 };
+
+                var vals = [];
+                var ops = [];
+                for (var i = 0; i < tokens.length; i++) {
+                    var tk = tokens[i];
+                    if (tk === '+' || tk === '-' || tk === '*' || tk === '/') ops.push(tk);
+                    else vals.push(parseFloat(tk));
+                }
+                if (vals.length === 0) return { error: false, value: 0 };
+                while (ops.length >= vals.length) ops.pop();
+
+                // Prioritas * dan /
+                var v2 = [vals[0]];
+                var o2 = [];
+                for (var j = 0; j < ops.length; j++) {
+                    var op = ops[j];
+                    var r = vals[j + 1];
+                    if (op === '*') {
+                        v2[v2.length - 1] = v2[v2.length - 1] * r;
+                    } else if (op === '/') {
+                        if (r === 0) return { error: true, value: 0 };
+                        v2[v2.length - 1] = v2[v2.length - 1] / r;
+                    } else {
+                        o2.push(op);
+                        v2.push(r);
+                    }
+                }
+
+                // + dan -
+                var total = v2[0];
+                for (var k = 0; k < o2.length; k++) {
+                    if (o2[k] === '+') total += v2[k + 1];
+                    else if (o2[k] === '-') total -= v2[k + 1];
+                }
+                if (!isFinite(total)) return { error: true, value: 0 };
+                return { error: false, value: Math.round(total * 1000000) / 1000000 };
+            }
+
+            function renderCalc() {
+                var exprEl = document.getElementById('calc-expr');
+                var resEl = document.getElementById('calc-res');
+                if (exprEl) {
+                    exprEl.textContent = calcExpr
+                        .replace(/\*/g, ' × ')
+                        .replace(/\//g, ' ÷ ')
+                        .replace(/\+/g, ' + ')
+                        .replace(/-/g, ' − ');
+                }
+                if (resEl) {
+                    resEl.textContent = calcError ? 'Error (÷ 0)' : formatRupiah(calcResult);
+                }
+            }
+
+            function getLastNum(expr) {
+                var m = expr.match(/(\d+(?:\.\d+)?|\.\d+)$/);
+                return m ? m[0] : '';
+            }
+
+            window.calcPress = function (key) {
+                if (key === 'C') {
+                    calcExpr = '';
+                    calcResult = 0;
+                    calcError = false;
+                    calcJustEq = false;
+                    renderCalc();
+                    return;
+                }
+                if (key === 'BS') {
+                    if (calcJustEq) {
+                        calcExpr = '';
+                        calcResult = 0;
+                        calcError = false;
+                        calcJustEq = false;
+                    } else {
+                        calcExpr = calcExpr.slice(0, -1);
+                        var ev = evalArithmetic(calcExpr);
+                        calcError = ev.error;
+                        calcResult = ev.value;
+                    }
+                    renderCalc();
+                    return;
+                }
+                if (key === '=') {
+                    if (!calcExpr) return;
+                    var finalEv = evalArithmetic(calcExpr);
+                    calcError = finalEv.error;
+                    calcResult = finalEv.value;
+                    calcExpr = finalEv.error ? '' : String(finalEv.value);
+                    calcJustEq = true;
+                    renderCalc();
+                    return;
+                }
+                if (key === '+' || key === '-' || key === '*' || key === '/') {
+                    if (calcError) { calcError = false; calcExpr = ''; }
+                    if (!calcExpr) {
+                        if (calcResult !== 0) calcExpr = String(calcResult) + key;
+                        else return;
+                    } else if (/[+\-*/]$/.test(calcExpr)) {
+                        calcExpr = calcExpr.slice(0, -1) + key;
+                    } else {
+                        calcExpr += key;
+                    }
+                    calcJustEq = false;
+                    renderCalc();
+                    return;
+                }
+
+                if (calcJustEq || calcError) {
+                    calcExpr = '';
+                    calcError = false;
+                    calcJustEq = false;
+                }
+
+                var lastTok = getLastNum(calcExpr);
+                if (key === '.') {
+                    if (lastTok.indexOf('.') !== -1) return;
+                    calcExpr += lastTok ? '.' : '0.';
+                } else if (key === '00' || key === '000') {
+                    if (!lastTok || lastTok === '0') {
+                        if (!lastTok) calcExpr += '0';
+                    } else {
+                        calcExpr += key;
+                    }
+                } else {
+                    if (lastTok === '0' && key === '0') return;
+                    if (lastTok === '0' && key !== '0') calcExpr = calcExpr.slice(0, -1) + key;
+                    else calcExpr += key;
+                }
+
+                var res = evalArithmetic(calcExpr);
+                calcError = res.error;
+                calcResult = res.value;
+                renderCalc();
+            };
+
+            window.useCalcAsModal = function () {
+                if (calcError) {
+                    showToast('Hasil kalkulator error.', true);
+                    return;
+                }
+                var val = Math.max(0, Math.round(calcResult));
+                state.modalAwal = val;
+                saveState();
+                var mInput = document.getElementById('modal-awal-input');
+                if (mInput) mInput.value = val > 0 ? val : '';
+                renderAll();
+                showToast('Modal Awal diisi: ' + formatRupiah(val));
+            };
+
+            // =================================================================
+            // 9. MENU 3: RIWAYAT & SALIN REKAPAN WA
+            // =================================================================
+            function isTodayRecord(rec) {
+                if (!rec) return false;
+                var todayKey = getTodayKey();
+                if (rec.dateKey) return rec.dateKey === todayKey;
+                return String(rec.dateLabel || '').indexOf(getTodayStr()) === 0;
+            }
+
+            function getTodayAggregate() {
+                var todayRecs = state.history.filter(isTodayRecord);
+                var totalModal = 0;
+                var totalPcs = 0;
+                var totalOmset = 0;
+                var itemMap = {};
+                var itemOrder = [];
+
+                function mergeItems(list) {
+                    for (var i = 0; i < list.length; i++) {
+                        var it = list[i];
+                        var qty = Number(it.outQty) || 0;
+                        var price = Number(it.price) || 0;
+                        if (qty <= 0) continue;
+                        var key = String(it.name || '').trim().toLowerCase() + '|' + price;
+                        if (!itemMap[key]) {
+                            itemMap[key] = {
+                                name: String(it.name || '').trim(),
+                                price: price,
+                                outQty: 0,
+                                initialStock: 0
+                            };
+                            itemOrder.push(key);
+                        }
+                        itemMap[key].outQty += qty;
+                        totalPcs += qty;
+                        totalOmset += qty * price;
+                    }
+                }
+
+                for (var r = 0; r < todayRecs.length; r++) {
+                    var rec = todayRecs[r];
+                    totalModal += Number(rec.modalAwal) || 0;
+                    mergeItems(rec.items || []);
+                }
+
+                // Gabungkan juga item/modal aktif yang belum disimpan (jika ada)
+                var hasActiveItems = false;
+                for (var a = 0; a < state.items.length; a++) {
+                    if ((Number(state.items[a].outQty) || 0) > 0) {
+                        hasActiveItems = true;
+                        break;
+                    }
+                }
+                if (hasActiveItems || state.modalAwal > 0) {
+                    totalModal += Number(state.modalAwal) || 0;
+                    mergeItems(state.items);
+                }
+
+                var mergedItems = [];
+                for (var k = 0; k < itemOrder.length; k++) {
+                    mergedItems.push(itemMap[itemOrder[k]]);
+                }
+
+                return {
+                    dateLabel: getTodayStr(),
+                    txCount: todayRecs.length,
+                    modalAwal: totalModal,
+                    totalOmset: totalOmset,
+                    totalPcs: totalPcs,
+                    laba: totalOmset - totalModal,
+                    items: mergedItems
+                };
+            }
+
+            function buildWAText(rec) {
+                var lines = [];
+                lines.push('*STOCK OPNAME — Kedai Sore; Sor Talok*');
+                lines.push('Tanggal: ' + rec.dateLabel);
+                if (typeof rec.txCount === 'number' && rec.txCount > 0) {
+                    lines.push('Total Transaksi: ' + rec.txCount + ' transaksi');
+                }
+                lines.push('------------------------');
+                lines.push('Modal Awal: ' + formatRupiah(rec.modalAwal));
+                lines.push('Barang Keluar:');
+
+                var sold = (rec.items || []).filter(function (it) { return (Number(it.outQty) || 0) > 0; });
+                if (sold.length === 0) {
+                    lines.push('- Belum ada barang keluar');
+                } else {
+                    for (var i = 0; i < sold.length; i++) {
+                        var it = sold[i];
+                        var sub = it.price * it.outQty;
+                        var stokTxt = (Number(it.initialStock) > 0) ? ' [Sisa ' + (it.initialStock - it.outQty) + ']' : '';
+                        lines.push((i + 1) + '. ' + it.name + ' (' + it.outQty + ' × ' + formatRupiah(it.price) + ') = ' + formatRupiah(sub) + stokTxt);
+                    }
+                }
+
+                lines.push('------------------------');
+                lines.push('Total Keluar: ' + rec.totalPcs + ' pcs');
+                lines.push('*Perkiraan Omset: ' + formatRupiah(rec.totalOmset) + '*');
+                var lbl = rec.laba < 0 ? 'Kurang Balik Modal' : 'Estimasi Laba';
+                lines.push('*' + lbl + ': ' + formatRupiah(rec.laba) + '*');
+                return lines.join('\n');
+            }
+
+            window.saveToHistory = function () {
+                var sum = getSummary();
+                if (state.items.length === 0 && state.modalAwal === 0) {
+                    showToast('Belum ada barang atau modal untuk disimpan.', true);
+                    return;
+                }
+                var now = new Date();
+                var timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                state.history.unshift({
+                    id: 'h-' + Date.now(),
+                    dateKey: getTodayKey(),
+                    dateLabel: getTodayStr() + ' • ' + timeStr + ' WIB',
+                    modalAwal: state.modalAwal,
+                    totalOmset: sum.totalOmset,
+                    totalPcs: sum.totalPcs,
+                    laba: sum.laba,
+                    items: state.items.map(function (it) {
+                        return {
+                            name: it.name,
+                            price: it.price,
+                            outQty: it.outQty,
+                            initialStock: Number(it.initialStock) || 0
+                        };
+                    })
+                });
+
+                // Langsung kosongkan daftar barang & input setelah disimpan ke Riwayat
+                state.items = [];
+                state.modalAwal = 0;
+                editingId = null;
+                quickTarget = 'addPrice';
+                searchQuery = '';
+
+                var nameEl = document.getElementById('add-name');
+                var priceEl = document.getElementById('add-price');
+                var stockEl = document.getElementById('add-stock');
+                var searchEl = document.getElementById('search-input');
+                var searchClr = document.getElementById('search-clear-btn');
+                var modalEl = document.getElementById('modal-awal-input');
+
+                if (nameEl) nameEl.value = '';
+                if (priceEl) priceEl.value = '';
+                if (stockEl) stockEl.value = '';
+                if (searchEl) searchEl.value = '';
+                if (searchClr) searchClr.classList.add('hidden');
+                if (modalEl) modalEl.value = '';
+
+                saveState();
+                renderAll();
+                showToast('Berhasil disimpan ke Riwayat!');
+            };
+
+            window.copyDraftWA = function () {
+                var agg = getTodayAggregate();
+                var text = buildWAText(agg);
+                copyText(text, 'Rekapan WA total hari ini berhasil disalin!');
+            };
+
+            window.copyHistoryWA = function (id) {
+                var rec = null;
+                for (var i = 0; i < state.history.length; i++) {
+                    if (state.history[i].id === id) { rec = state.history[i]; break; }
+                }
+                if (!rec) return;
+                copyText(buildWAText(rec), 'Rekapan riwayat disalin!');
+            };
+
+            window.toggleHistoryDetail = function (id) {
+                expandedHistory[id] = !expandedHistory[id];
+                renderRiwayat();
+            };
+
+            window.handleDeleteHistory = function (id) {
+                if (armed.delHistId !== id) {
+                    armed.delHistId = id;
+                    renderRiwayat();
+                    clearTimeout(armedTimers.dh);
+                    armedTimers.dh = setTimeout(function () {
+                        armed.delHistId = null;
+                        renderRiwayat();
+                    }, 3000);
+                } else {
+                    armed.delHistId = null;
+                    clearTimeout(armedTimers.dh);
+                    state.history = state.history.filter(function (h) { return h.id !== id; });
+                    saveState();
+                    updateBadges();
+                    renderRiwayat();
+                    showToast('Riwayat dihapus.');
+                }
+            };
+
+            window.handleDeleteAllHistory = function () {
+                var btn = document.getElementById('btn-del-all-history');
+                if (!armed.delAllHist) {
+                    armed.delAllHist = true;
+                    btn.className = 'btn btn-danger-armed btn-sm';
+                    btn.textContent = 'Klik Lagi: Hapus Semua';
+                    clearTimeout(armedTimers.da);
+                    armedTimers.da = setTimeout(function () {
+                        armed.delAllHist = false;
+                        btn.className = 'btn btn-danger btn-sm';
+                        btn.textContent = 'Hapus Semua Riwayat';
+                    }, 3000);
+                } else {
+                    armed.delAllHist = false;
+                    clearTimeout(armedTimers.da);
+                    state.history = [];
+                    saveState();
+                    btn.className = 'btn btn-danger btn-sm';
+                    btn.textContent = 'Hapus Semua Riwayat';
+                    updateBadges();
+                    renderRiwayat();
+                    showToast('Semua riwayat dihapus.');
+                }
+            };
+
+            function renderRiwayat() {
+                var agg = getTodayAggregate();
+                document.getElementById('draft-date-label').textContent = agg.dateLabel + ' • ' + agg.txCount + ' transaksi';
+                document.getElementById('draft-pcs-pill').textContent = agg.totalPcs + ' pcs';
+                document.getElementById('draft-modal-val').textContent = formatRupiah(agg.modalAwal);
+                document.getElementById('draft-omset-val').textContent = formatRupiah(agg.totalOmset);
+
+                var dBox = document.getElementById('draft-laba-box');
+                var dLbl = document.getElementById('draft-laba-label');
+                var dVal = document.getElementById('draft-laba-val');
+                dBox.classList.toggle('minus', agg.laba < 0);
+                dLbl.textContent = agg.laba < 0 ? 'Kurang Balik Modal' : 'Estimasi Laba';
+                dVal.textContent = formatRupiah(agg.laba);
+
+                document.getElementById('draft-wa-preview').textContent = buildWAText(agg);
+
+                // Akumulasi
+                var aOmset = 0, aModal = 0, aLaba = 0;
+                for (var a = 0; a < state.history.length; a++) {
+                    aOmset += Number(state.history[a].totalOmset) || 0;
+                    aModal += Number(state.history[a].modalAwal) || 0;
+                    aLaba += Number(state.history[a].laba) || 0;
+                }
+                document.getElementById('acc-count').textContent = state.history.length;
+                document.getElementById('acc-omset').textContent = formatRupiah(aOmset);
+                document.getElementById('acc-modal').textContent = formatRupiah(aModal);
+                var accLabaEl = document.getElementById('acc-laba');
+                accLabaEl.textContent = formatRupiah(aLaba);
+                accLabaEl.style.color = aLaba < 0 ? 'var(--red)' : 'var(--green)';
+
+                var delAllBtn = document.getElementById('btn-del-all-history');
+                if (delAllBtn) delAllBtn.classList.toggle('hidden', state.history.length === 0);
+
+                var listEl = document.getElementById('history-list');
+                if (!listEl) return;
+
+                if (state.history.length === 0) {
+                    listEl.innerHTML = '<div class="empty-state"><strong>Belum ada riwayat tersimpan</strong><span>Tekan <b>Simpan ke Riwayat</b> di bagian Aksi Akhir Hari pada menu Opname.</span></div>';
+                    return;
+                }
+
+                var html = '';
+                for (var i = 0; i < state.history.length; i++) {
+                    var rec = state.history[i];
+                    var isMinus = (Number(rec.laba) || 0) < 0;
+                    var isExp = !!expandedHistory[rec.id];
+                    var isArmed = armed.delHistId === rec.id;
+                    var sold = (rec.items || []).filter(function (it) { return (Number(it.outQty) || 0) > 0; });
+
+                    var detailHtml = '';
+                    if (isExp) {
+                        if (sold.length === 0) {
+                            detailHtml = '<div class="history-detail">Tidak ada barang keluar tercatat.</div>';
+                        } else {
+                            detailHtml = '<div class="history-detail">';
+                            for (var j = 0; j < sold.length; j++) {
+                                var s = sold[j];
+                                detailHtml += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);">'
+                                    + '<span>' + escapeHtml(s.name) + ' <b>×' + s.outQty + '</b></span>'
+                                    + '<strong>' + formatRupiah(s.price * s.outQty) + '</strong></div>';
+                            }
+                            detailHtml += '</div>';
+                        }
+                    }
+
+                    html += '<div class="history-card">'
+                        + '<div class="history-head">'
+                        + '<div><div class="history-date">' + escapeHtml(rec.dateLabel) + '</div>'
+                        + '<div class="history-sub">' + rec.totalPcs + ' pcs keluar</div></div>'
+                        + '<span class="pill-status ' + (isMinus ? 'pill-red' : 'pill-green') + '">' + (isMinus ? 'Kurang: ' : 'Laba: ') + formatRupiah(rec.laba) + '</span>'
+                        + '</div>'
+                        + '<div class="grid-2" style="margin-top:8px;">'
+                        + '<div class="stat-box" style="padding:7px 9px;"><div class="stat-label">Modal Awal</div><div style="font-weight:800;font-size:13.5px;">' + formatRupiah(rec.modalAwal) + '</div></div>'
+                        + '<div class="stat-box" style="padding:7px 9px;"><div class="stat-label">Total Omset</div><div style="font-weight:800;font-size:13.5px;">' + formatRupiah(rec.totalOmset) + '</div></div>'
+                        + '</div>'
+                        + detailHtml
+                        + '<div style="display:flex;gap:6px;margin-top:8px;">'
+                        + '<button type="button" class="btn btn-wa btn-sm" style="flex:1;" onclick="window.copyHistoryWA(\'' + rec.id + '\')">Salin WA</button>'
+                        + '<button type="button" class="btn btn-outline btn-sm" onclick="window.toggleHistoryDetail(\'' + rec.id + '\')">' + (isExp ? 'Tutup' : 'Rincian') + '</button>'
+                        + '<button type="button" class="btn ' + (isArmed ? 'btn-danger-armed' : 'btn-danger') + ' btn-sm" onclick="window.handleDeleteHistory(\'' + rec.id + '\')">' + (isArmed ? 'Yakin?' : 'Hapus') + '</button>'
+                        + '</div></div>';
+                }
+                listEl.innerHTML = html;
+            }
+
+            // =================================================================
+            // 10. RENDER ALL & INIT
+            // =================================================================
+            function renderAll() {
+                updateBadges();
+                renderOpname();
+                if (activeTab === 'omset') {
+                    renderOmset();
+                    renderCalc();
+                }
+                if (activeTab === 'riwayat') {
+                    renderRiwayat();
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var mInput = document.getElementById('modal-awal-input');
+                if (mInput) {
+                    mInput.value = state.modalAwal > 0 ? state.modalAwal : '';
+                    mInput.addEventListener('input', function (e) {
+                        state.modalAwal = Math.max(0, parseInt(e.target.value, 10) || 0);
+                        saveState();
+                        renderOmset();
+                        if (activeTab === 'riwayat') renderRiwayat();
+                    });
+                }
+
+                var sInput = document.getElementById('search-input');
+                var sClear = document.getElementById('search-clear-btn');
+                if (sInput) {
+                    sInput.addEventListener('input', function (e) {
+                        searchQuery = e.target.value.trim().toLowerCase();
+                        if (sClear) sClear.classList.toggle('hidden', searchQuery.length === 0);
+                        renderItemsList();
+                    });
+                }
+
+                renderCalc();
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>
