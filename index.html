@@ -2592,39 +2592,39 @@
             // 8. MENU 2: OMSET & KALKULATOR ARITMATIKA AMAN (TANPA eval())
             // =================================================================
             function renderOmset() {
-                var sum = getSummary();
-                document.getElementById('omset-total-display').textContent = formatRupiah(sum.totalOmset);
-                document.getElementById('omset-total-pcs').textContent = sum.totalPcs + ' pcs';
-                document.getElementById('omset-jenis-terjual').textContent = sum.jenisTerjual + ' jenis';
+                var agg = getTodayAggregate();
+                document.getElementById('omset-total-display').textContent = formatRupiah(agg.totalOmset);
+                document.getElementById('omset-total-pcs').textContent = agg.totalPcs + ' pcs';
+                document.getElementById('omset-jenis-terjual').textContent = agg.items.length + ' jenis';
 
                 var mInput = document.getElementById('modal-awal-input');
                 if (mInput && document.activeElement !== mInput) {
-                    mInput.value = state.modalAwal > 0 ? state.modalAwal : '';
+                    mInput.value = agg.modalAwal > 0 ? agg.modalAwal : '';
                 }
-                document.getElementById('modal-awal-preview').textContent = formatRupiah(state.modalAwal);
+                document.getElementById('modal-awal-preview').textContent = formatRupiah(agg.modalAwal);
 
                 var lBox = document.getElementById('omset-laba-box');
                 var lLbl = document.getElementById('omset-laba-label');
                 var lDesc = document.getElementById('omset-laba-desc');
                 var lVal = document.getElementById('omset-laba-val');
-                var isMinus = sum.laba < 0;
+                var isMinus = agg.laba < 0;
                 lBox.classList.toggle('minus', isMinus);
                 lLbl.textContent = isMinus ? 'Kurang Balik Modal' : 'Estimasi Laba Bersih';
                 lDesc.textContent = isMinus ? 'Omset belum menutup modal awal' : 'Omset dikurangi modal awal';
-                lVal.textContent = formatRupiah(sum.laba);
+                lVal.textContent = formatRupiah(agg.laba);
 
                 var pct = 0;
-                if (state.modalAwal > 0) pct = Math.round((sum.totalOmset / state.modalAwal) * 100);
-                else if (sum.totalOmset > 0) pct = 100;
+                if (agg.modalAwal > 0) pct = Math.round((agg.totalOmset / agg.modalAwal) * 100);
+                else if (agg.totalOmset > 0) pct = 100;
                 document.getElementById('omset-progress-text').textContent = 'Progres Balik Modal: ' + pct + '%';
-                document.getElementById('omset-progress-target').textContent = 'Modal: ' + formatRupiah(state.modalAwal);
+                document.getElementById('omset-progress-target').textContent = 'Modal: ' + formatRupiah(agg.modalAwal);
                 var pFill = document.getElementById('omset-progress-fill');
                 pFill.style.width = Math.min(100, Math.max(0, pct)) + '%';
-                pFill.classList.toggle('done', pct >= 100 && (state.modalAwal > 0 || sum.totalOmset > 0));
+                pFill.classList.toggle('done', pct >= 100 && (agg.modalAwal > 0 || agg.totalOmset > 0));
 
-                // Rincian per barang tanpa kategori
+                // Rincian per barang tanpa kategori (akumulasi seluruh transaksi hari ini)
                 var listEl = document.getElementById('omset-breakdown-list');
-                var sold = state.items.filter(function (it) { return (Number(it.outQty) || 0) > 0; });
+                var sold = agg.items.slice();
                 sold.sort(function (a, b) { return (b.price * b.outQty) - (a.price * a.outQty); });
 
                 if (sold.length === 0) {
@@ -2797,6 +2797,7 @@
                 }
                 var val = Math.max(0, Math.round(calcResult));
                 state.modalAwal = val;
+                syncTodayModalToHistory();
                 saveState();
                 var mInput = document.getElementById('modal-awal-input');
                 if (mInput) mInput.value = val > 0 ? val : '';
@@ -2814,9 +2815,28 @@
                 return String(rec.dateLabel || '').indexOf(getTodayStr()) === 0;
             }
 
+            function syncTodayModalToHistory() {
+                var modalVal = Number(state.modalAwal) || 0;
+                var assigned = false;
+                for (var i = 0; i < state.history.length; i++) {
+                    var rec = state.history[i];
+                    if (isTodayRecord(rec)) {
+                        var recOmset = Number(rec.totalOmset) || 0;
+                        if (!assigned) {
+                            rec.modalAwal = modalVal;
+                            rec.laba = recOmset - modalVal;
+                            assigned = true;
+                        } else {
+                            rec.modalAwal = 0;
+                            rec.laba = recOmset;
+                        }
+                    }
+                }
+            }
+
             function getTodayAggregate() {
                 var todayRecs = state.history.filter(isTodayRecord);
-                var totalModal = 0;
+                var totalModal = Number(state.modalAwal) || 0;
                 var totalPcs = 0;
                 var totalOmset = 0;
                 var itemMap = {};
@@ -2845,23 +2865,11 @@
                 }
 
                 for (var r = 0; r < todayRecs.length; r++) {
-                    var rec = todayRecs[r];
-                    totalModal += Number(rec.modalAwal) || 0;
-                    mergeItems(rec.items || []);
+                    mergeItems(todayRecs[r].items || []);
                 }
 
-                // Gabungkan juga item/modal aktif yang belum disimpan (jika ada)
-                var hasActiveItems = false;
-                for (var a = 0; a < state.items.length; a++) {
-                    if ((Number(state.items[a].outQty) || 0) > 0) {
-                        hasActiveItems = true;
-                        break;
-                    }
-                }
-                if (hasActiveItems || state.modalAwal > 0) {
-                    totalModal += Number(state.modalAwal) || 0;
-                    mergeItems(state.items);
-                }
+                // Gabungkan juga item aktif yang belum disimpan (jika ada)
+                mergeItems(state.items);
 
                 var mergedItems = [];
                 for (var k = 0; k < itemOrder.length; k++) {
@@ -2922,10 +2930,10 @@
                     id: 'h-' + Date.now(),
                     dateKey: getTodayKey(),
                     dateLabel: getTodayStr() + ' • ' + timeStr + ' WIB',
-                    modalAwal: state.modalAwal,
+                    modalAwal: 0,
                     totalOmset: sum.totalOmset,
                     totalPcs: sum.totalPcs,
-                    laba: sum.laba,
+                    laba: sum.totalOmset,
                     items: state.items.map(function (it) {
                         return {
                             name: it.name,
@@ -2935,10 +2943,10 @@
                         };
                     })
                 });
+                syncTodayModalToHistory();
 
-                // Langsung kosongkan daftar barang & input setelah disimpan ke Riwayat
+                // Langsung kosongkan daftar barang & input Opname setelah disimpan ke Riwayat (Modal Awal harian tetap tersimpan)
                 state.items = [];
-                state.modalAwal = 0;
                 editingId = null;
                 quickTarget = 'addPrice';
                 searchQuery = '';
@@ -2948,14 +2956,12 @@
                 var stockEl = document.getElementById('add-stock');
                 var searchEl = document.getElementById('search-input');
                 var searchClr = document.getElementById('search-clear-btn');
-                var modalEl = document.getElementById('modal-awal-input');
 
                 if (nameEl) nameEl.value = '';
                 if (priceEl) priceEl.value = '';
                 if (stockEl) stockEl.value = '';
                 if (searchEl) searchEl.value = '';
                 if (searchClr) searchClr.classList.add('hidden');
-                if (modalEl) modalEl.value = '';
 
                 saveState();
                 renderAll();
@@ -2995,9 +3001,9 @@
                     armed.delHistId = null;
                     clearTimeout(armedTimers.dh);
                     state.history = state.history.filter(function (h) { return h.id !== id; });
+                    syncTodayModalToHistory();
                     saveState();
-                    updateBadges();
-                    renderRiwayat();
+                    renderAll();
                     showToast('Riwayat dihapus.');
                 }
             };
@@ -3375,8 +3381,8 @@
             function renderAll() {
                 updateBadges();
                 renderOpname();
+                renderOmset();
                 if (activeTab === 'omset') {
-                    renderOmset();
                     renderCalc();
                 }
                 if (activeTab === 'riwayat') {
@@ -3388,11 +3394,26 @@
             }
 
             document.addEventListener('DOMContentLoaded', function () {
+                // Pulihkan modal awal hari ini dari riwayat lama jika sebelumnya sempat tereset
+                var initTodayRecs = state.history.filter(isTodayRecord);
+                if (state.modalAwal === 0 && initTodayRecs.length > 0) {
+                    var restoredModal = 0;
+                    for (var im = 0; im < initTodayRecs.length; im++) {
+                        restoredModal += Number(initTodayRecs[im].modalAwal) || 0;
+                    }
+                    if (restoredModal > 0) {
+                        state.modalAwal = restoredModal;
+                        syncTodayModalToHistory();
+                        saveState();
+                    }
+                }
+
                 var mInput = document.getElementById('modal-awal-input');
                 if (mInput) {
                     mInput.value = state.modalAwal > 0 ? state.modalAwal : '';
                     mInput.addEventListener('input', function (e) {
                         state.modalAwal = Math.max(0, parseInt(e.target.value, 10) || 0);
+                        syncTodayModalToHistory();
                         saveState();
                         renderOmset();
                         if (activeTab === 'riwayat') renderRiwayat();
