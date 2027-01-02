@@ -340,6 +340,76 @@
             background: var(--amber);
         }
 
+        .drawer-head-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .drawer-edit-btn {
+            min-height: 30px;
+            padding: 4px 10px;
+            border-radius: 9px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-edit-btn:hover {
+            background: var(--amber-soft);
+            border-color: #ecc98e;
+        }
+
+        .drawer-edit-btn.active {
+            background: var(--text);
+            border-color: var(--text);
+            color: var(--amber);
+        }
+
+        .quick-edit-box {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: #fff5e1;
+            border: 1.5px solid #ecc98e;
+        }
+
+        .quick-edit-hint {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .preset-chip.edit-mode {
+            border-style: dashed;
+            border-color: var(--amber-dark);
+            background: var(--surface);
+        }
+
+        .preset-chip.edit-selected {
+            border-style: solid;
+            border-color: var(--text);
+            background: var(--amber);
+            color: var(--text);
+        }
+
+        .chip-edit-icon {
+            font-size: 11px;
+            color: var(--amber-dark);
+            font-weight: 800;
+        }
+
+        .preset-chip.edit-selected .chip-edit-icon {
+            color: var(--text);
+        }
+
         /* ==================== STRIP INFO ATAS OPNAME (TANPA TOMBOL SIMPAN) ==================== */
         .opname-strip {
             background: var(--text);
@@ -1513,9 +1583,13 @@
                             <!-- Panel Laci Pilih Cepat (Default: Tertutup) -->
                             <div id="quick-drawer-panel" class="quick-drawer-panel hidden" role="region" aria-label="Laci Pilih Cepat">
                                 <div class="quick-drawer-head">
-                                    <span class="quick-drawer-title">Pilih Cepat (22 menu)</span>
-                                    <button type="button" class="drawer-close-btn" onclick="window.closeQuickDrawer()">Tutup</button>
+                                    <span class="quick-drawer-title" id="quick-drawer-title">Pilih Cepat (22 menu)</span>
+                                    <div class="drawer-head-actions">
+                                        <button type="button" id="btn-edit-quick" class="drawer-edit-btn" onclick="window.toggleQuickEditMode()">Edit</button>
+                                        <button type="button" class="drawer-close-btn" onclick="window.closeQuickDrawer()">Tutup</button>
+                                    </div>
                                 </div>
+                                <div id="quick-edit-box" class="quick-edit-box hidden"></div>
                                 <div class="preset-wrap" id="preset-grid"></div>
                             </div>
 
@@ -1964,11 +2038,22 @@
             // =================================================================
             // 3. STATE APLIKASI
             // =================================================================
+            function cloneDefaultQuickItems() {
+                return QUICK_ITEMS.map(function (it) {
+                    return { name: it.name, price: it.price, hpp: Number(it.hpp) || 0 };
+                });
+            }
+
             var saved = safeStorage.get(STORAGE_KEY, null);
             var state = {
                 items: (saved && Array.isArray(saved.items)) ? saved.items : [],
                 modalAwal: (saved && Number(saved.modalAwal) > 0) ? Number(saved.modalAwal) : 0,
-                history: (saved && Array.isArray(saved.history)) ? saved.history : []
+                history: (saved && Array.isArray(saved.history)) ? saved.history : [],
+                quickItems: (saved && Array.isArray(saved.quickItems) && saved.quickItems.length > 0)
+                    ? saved.quickItems.map(function (it) {
+                        return { name: it.name, price: Number(it.price) || 0, hpp: Number(it.hpp) || 0 };
+                    })
+                    : cloneDefaultQuickItems()
             };
 
             function saveState() {
@@ -1980,16 +2065,16 @@
             var searchQuery = '';
             var editingId = null;
             var quickDrawerOpen = false;
-            var quickTarget = 'addPrice'; // 'addPrice' | 'addStock' | 'editPrice' | 'editStock'
+            var quickEditMode = false;
+            var editingQuickIdx = null;
+            var quickTarget = 'addPrice'; // 'addPrice' | 'addStock' | 'editPrice' | 'editHpp' | 'editStock'
             var lastEditTarget = 'editPrice';
-            var expandedHistory = {};
             var toastTimer = null;
-
-            // Konfirmasi 2-klik
-            var armed = { resetCounts: false, clearList: false, delAllHist: false, delHistId: null };
+            var armed = { resetCounts: false, clearList: false, delHistId: null, delAllHist: false };
             var armedTimers = {};
+            var expandedHistory = {};
 
-            // State Kalkulator Menu Omset
+            // State Kalkulator Rupiah (Khusus Menu Omset)
             var calcExpr = '';
             var calcResult = 0;
             var calcError = false;
@@ -1998,15 +2083,16 @@
             // =================================================================
             // 4. HELPER UTILITIES
             // =================================================================
-            function formatNumStr(num) {
-                var n = Number(num) || 0;
-                return Math.abs(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+            function formatRupiah(n) {
+                var num = Number(n) || 0;
+                var neg = num < 0;
+                var abs = Math.round(Math.abs(num));
+                return (neg ? '-Rp ' : 'Rp ') + abs.toLocaleString('id-ID');
             }
 
-            function formatRupiah(num) {
-                var n = Number(num) || 0;
-                var prefix = n < 0 ? '-Rp ' : 'Rp ';
-                return prefix + Math.abs(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+            function formatNumStr(n) {
+                var num = Number(n) || 0;
+                return Math.round(num).toLocaleString('id-ID');
             }
 
             function escapeHtml(str) {
@@ -2038,30 +2124,27 @@
             function getSummary() {
                 var totalPcs = 0;
                 var totalOmset = 0;
-                var jenisTerjual = 0;
                 for (var i = 0; i < state.items.length; i++) {
-                    var qty = Number(state.items[i].outQty) || 0;
-                    var price = Number(state.items[i].price) || 0;
-                    if (qty > 0) {
-                        totalPcs += qty;
-                        totalOmset += qty * price;
-                        jenisTerjual += 1;
-                    }
+                    var q = Number(state.items[i].outQty) || 0;
+                    var p = Number(state.items[i].price) || 0;
+                    totalPcs += q;
+                    totalOmset += q * p;
                 }
+                var modal = Number(state.modalAwal) || 0;
                 return {
                     totalPcs: totalPcs,
                     totalOmset: totalOmset,
-                    jenisTerjual: jenisTerjual,
-                    laba: totalOmset - (Number(state.modalAwal) || 0)
+                    modalAwal: modal,
+                    laba: totalOmset - modal
                 };
             }
 
-            function showToast(message, isError) {
+            function showToast(msg, isError) {
                 var wrap = document.getElementById('toast-wrap');
-                var msgEl = document.getElementById('toast-msg');
-                if (!wrap || !msgEl) return;
-                msgEl.textContent = message;
-                msgEl.style.borderColor = isError ? '#dc2626' : 'var(--amber)';
+                var el = document.getElementById('toast-msg');
+                if (!wrap || !el) return;
+                el.textContent = msg;
+                el.style.borderColor = isError ? 'var(--red)' : 'var(--amber)';
                 wrap.classList.remove('hidden');
                 clearTimeout(toastTimer);
                 toastTimer = setTimeout(function () {
@@ -2072,6 +2155,7 @@
             function copyText(text, successMsg) {
                 var ta = document.createElement('textarea');
                 ta.value = text;
+                ta.setAttribute('readonly', '');
                 ta.style.position = 'fixed';
                 ta.style.top = '-9999px';
                 ta.style.opacity = '0';
@@ -2090,30 +2174,39 @@
             }
 
             // =================================================================
-            // 5. NAVIGASI 4 TAB
+            // 5. NAVIGASI TAB & BADGE RIWAYAT
             // =================================================================
+            function updateBadges() {
+                var count = state.history.length;
+                var topB = document.getElementById('top-history-badge');
+                var botB = document.getElementById('bottom-history-badge');
+                if (topB) topB.textContent = count;
+                if (botB) botB.textContent = count;
+            }
+
             window.switchTab = function (tab) {
                 activeTab = tab;
                 var tabs = ['opname', 'omset', 'riwayat', 'terlaris'];
                 for (var i = 0; i < tabs.length; i++) {
-                    var el = document.getElementById('tab-' + tabs[i]);
-                    if (el) el.classList.toggle('hidden', tabs[i] !== tab);
+                    var sec = document.getElementById('tab-' + tabs[i]);
+                    if (sec) sec.classList.toggle('hidden', tabs[i] !== tab);
                 }
                 var btns = document.querySelectorAll('[data-tab]');
                 for (var j = 0; j < btns.length; j++) {
                     btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tab);
                 }
-                renderAll();
+                if (tab === 'omset') {
+                    renderOmset();
+                    renderCalc();
+                } else if (tab === 'riwayat') {
+                    renderRiwayat();
+                } else if (tab === 'terlaris') {
+                    renderTerlaris();
+                } else {
+                    renderOpname();
+                }
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             };
-
-            function updateBadges() {
-                var c = state.history.length;
-                var t = document.getElementById('top-history-badge');
-                var b = document.getElementById('bottom-history-badge');
-                if (t) t.textContent = c;
-                if (b) b.textContent = c;
-            }
 
             // =================================================================
             // 6. KOMPONEN ANGKA CEPAT (1-9, 0, 00, 000) — TANPA ARITMATIKA
@@ -2122,6 +2215,7 @@
                 if (target === 'addPrice') return document.getElementById('add-price');
                 if (target === 'addStock') return document.getElementById('add-stock');
                 if (target === 'editPrice' && editingId) return document.getElementById('edit-price-' + editingId);
+                if (target === 'editHpp' && editingId) return document.getElementById('edit-hpp-' + editingId);
                 if (target === 'editStock' && editingId) return document.getElementById('edit-stock-' + editingId);
                 return document.getElementById('add-price');
             }
@@ -2137,17 +2231,19 @@
                 if (pillS) pillS.classList.toggle('active', quickTarget === 'addStock');
                 if (pillE) {
                     pillE.classList.toggle('hidden', !editingId);
-                    var isEdit = (quickTarget === 'editPrice' || quickTarget === 'editStock');
+                    var isEdit = (quickTarget === 'editPrice' || quickTarget === 'editHpp' || quickTarget === 'editStock');
                     pillE.classList.toggle('active', isEdit);
-                    pillE.textContent = quickTarget === 'editStock' ? 'Edit Stok' : 'Edit Harga';
+                    pillE.textContent = quickTarget === 'editStock' ? 'Edit Stok' : (quickTarget === 'editHpp' ? 'Edit HPP' : 'Edit Harga');
                 }
 
                 if (inP) inP.classList.toggle('target-active', quickTarget === 'addPrice');
                 if (inS) inS.classList.toggle('target-active', quickTarget === 'addStock');
                 if (editingId) {
                     var ep = document.getElementById('edit-price-' + editingId);
+                    var eh = document.getElementById('edit-hpp-' + editingId);
                     var es = document.getElementById('edit-stock-' + editingId);
                     if (ep) ep.classList.toggle('target-active', quickTarget === 'editPrice');
+                    if (eh) eh.classList.toggle('target-active', quickTarget === 'editHpp');
                     if (es) es.classList.toggle('target-active', quickTarget === 'editStock');
                 }
             }
@@ -2172,11 +2268,11 @@
                 if (target === 'editItem') {
                     target = lastEditTarget;
                 }
-                if ((target === 'editPrice' || target === 'editStock') && !editingId) {
+                if ((target === 'editPrice' || target === 'editHpp' || target === 'editStock') && !editingId) {
                     quickTarget = 'addPrice';
                 } else {
                     quickTarget = target;
-                    if (target === 'editPrice' || target === 'editStock') lastEditTarget = target;
+                    if (target === 'editPrice' || target === 'editHpp' || target === 'editStock') lastEditTarget = target;
                 }
                 syncQuickTargetUI();
             };
@@ -2186,7 +2282,7 @@
                 cleaned = cleaned.replace(/^0+(?=\d)/, '');
                 if (el.value !== cleaned) el.value = cleaned;
                 quickTarget = target;
-                if (target === 'editPrice' || target === 'editStock') lastEditTarget = target;
+                if (target === 'editPrice' || target === 'editHpp' || target === 'editStock') lastEditTarget = target;
                 syncQuickTargetUI();
                 updateNumberPreviews();
             };
@@ -2251,6 +2347,7 @@
                     id: 'it-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                     name: name,
                     price: price,
+                    hpp: 0,
                     initialStock: stock,
                     outQty: 0
                 });
@@ -2265,12 +2362,20 @@
             };
 
             window.clickPreset = function (idx) {
-                var p = QUICK_ITEMS[idx];
+                var p = state.quickItems[idx];
                 if (!p) return;
+
+                if (quickEditMode) {
+                    editingQuickIdx = idx;
+                    renderPresets();
+                    var nameInput = document.getElementById('quick-edit-name');
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
 
                 var existing = null;
                 for (var i = 0; i < state.items.length; i++) {
-                    if (state.items[i].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[i].price) === p.price) {
+                    if (state.items[i].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[i].price) === Number(p.price)) {
                         existing = state.items[i];
                         break;
                     }
@@ -2278,6 +2383,9 @@
 
                 if (existing) {
                     existing.outQty = (Number(existing.outQty) || 0) + 1;
+                    if (!(Number(existing.hpp) > 0) && Number(p.hpp) > 0) {
+                        existing.hpp = Number(p.hpp);
+                    }
                     saveState();
                     renderAll();
                     showToast(p.name + ' (+1 keluar)');
@@ -2285,7 +2393,8 @@
                     state.items.unshift({
                         id: 'it-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                         name: p.name,
-                        price: p.price,
+                        price: Number(p.price) || 0,
+                        hpp: Number(p.hpp) || 0,
                         initialStock: 0,
                         outQty: 1
                     });
@@ -2293,6 +2402,49 @@
                     renderAll();
                     showToast(p.name + ' ditambahkan (1 pcs)');
                 }
+            };
+
+            window.toggleQuickEditMode = function () {
+                quickEditMode = !quickEditMode;
+                if (!quickEditMode) {
+                    editingQuickIdx = null;
+                }
+                renderPresets();
+            };
+
+            window.cancelQuickEdit = function () {
+                editingQuickIdx = null;
+                renderPresets();
+            };
+
+            window.saveQuickEdit = function (idx) {
+                if (!state.quickItems[idx]) return;
+                var nameEl = document.getElementById('quick-edit-name');
+                var priceEl = document.getElementById('quick-edit-price');
+                var hppEl = document.getElementById('quick-edit-hpp');
+                if (!nameEl || !priceEl) return;
+
+                var newName = nameEl.value.trim();
+                var newPrice = parseInt(String(priceEl.value || '').replace(/\D/g, ''), 10);
+                var hppRaw = hppEl ? String(hppEl.value || '').replace(/\D/g, '') : '';
+                var newHpp = (hppRaw === '' || Number(hppRaw) <= 0) ? 0 : parseInt(hppRaw, 10);
+
+                if (!newName) {
+                    showToast('Nama menu tidak boleh kosong.', true);
+                    nameEl.focus();
+                    return;
+                }
+                if (isNaN(newPrice) || newPrice <= 0) {
+                    showToast('Harga menu harus lebih dari 0.', true);
+                    priceEl.focus();
+                    return;
+                }
+
+                state.quickItems[idx] = { name: newName, price: newPrice, hpp: newHpp };
+                editingQuickIdx = null;
+                saveState();
+                renderPresets();
+                showToast('Menu "' + newName + '" diperbarui.');
             };
 
             window.changeQty = function (id, delta) {
@@ -2338,11 +2490,14 @@
             window.saveEdit = function (id) {
                 var nameEl = document.getElementById('edit-name-' + id);
                 var priceEl = document.getElementById('edit-price-' + id);
+                var hppEl = document.getElementById('edit-hpp-' + id);
                 var stockEl = document.getElementById('edit-stock-' + id);
                 if (!nameEl || !priceEl || !stockEl) return;
 
                 var newName = nameEl.value.trim();
                 var newPrice = parseInt(String(priceEl.value || '').replace(/\D/g, ''), 10);
+                var hppRaw = hppEl ? String(hppEl.value || '').replace(/\D/g, '') : '';
+                var newHpp = (hppRaw === '' || Number(hppRaw) <= 0) ? 0 : parseInt(hppRaw, 10);
                 var stockRaw = String(stockEl.value || '').replace(/\D/g, '');
                 var newStock = (stockRaw === '' || Number(stockRaw) <= 0) ? 0 : parseInt(stockRaw, 10);
 
@@ -2355,6 +2510,7 @@
                     if (state.items[i].id === id) {
                         state.items[i].name = newName;
                         state.items[i].price = newPrice;
+                        state.items[i].hpp = newHpp;
                         state.items[i].initialStock = newStock;
                         break;
                     }
@@ -2386,6 +2542,11 @@
 
             window.toggleQuickDrawer = function () {
                 quickDrawerOpen = !quickDrawerOpen;
+                if (!quickDrawerOpen) {
+                    quickEditMode = false;
+                    editingQuickIdx = null;
+                    renderPresets();
+                }
                 var panel = document.getElementById('quick-drawer-panel');
                 var btn = document.getElementById('btn-toggle-quick-drawer');
                 if (panel) panel.classList.toggle('hidden', !quickDrawerOpen);
@@ -2397,6 +2558,9 @@
 
             window.closeQuickDrawer = function () {
                 quickDrawerOpen = false;
+                quickEditMode = false;
+                editingQuickIdx = null;
+                renderPresets();
                 var panel = document.getElementById('quick-drawer-panel');
                 var btn = document.getElementById('btn-toggle-quick-drawer');
                 if (panel) panel.classList.add('hidden');
@@ -2417,23 +2581,79 @@
 
             function renderPresets() {
                 var container = document.getElementById('preset-grid');
+                var editBtn = document.getElementById('btn-edit-quick');
+                var titleEl = document.getElementById('quick-drawer-title');
+                var editBox = document.getElementById('quick-edit-box');
                 if (!container) return;
+
+                if (editBtn) {
+                    editBtn.textContent = quickEditMode ? 'Selesai' : 'Edit';
+                    editBtn.classList.toggle('active', quickEditMode);
+                }
+                if (titleEl) {
+                    titleEl.textContent = quickEditMode
+                        ? 'Edit Pilih Cepat'
+                        : ('Pilih Cepat (' + state.quickItems.length + ' menu)');
+                }
+
+                if (editBox) {
+                    if (!quickEditMode) {
+                        editBox.classList.add('hidden');
+                        editBox.innerHTML = '';
+                    } else {
+                        editBox.classList.remove('hidden');
+                        if (editingQuickIdx === null || !state.quickItems[editingQuickIdx]) {
+                            editBox.innerHTML = '<div class="quick-edit-hint">Ketuk salah satu menu di bawah untuk mengedit nama, harga &amp; HPP.</div>';
+                        } else {
+                            var target = state.quickItems[editingQuickIdx];
+                            var targetHpp = Number(target.hpp) > 0 ? Number(target.hpp) : '';
+                            editBox.innerHTML = ''
+                                + '<div class="form-group" style="margin-bottom:8px;">'
+                                + '<label class="form-label" for="quick-edit-name">Nama Menu</label>'
+                                + '<input type="text" id="quick-edit-name" class="form-input" style="min-height:38px;font-size:13px;" value="' + escapeHtml(target.name) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.saveQuickEdit(' + editingQuickIdx + ');}">'
+                                + '</div>'
+                                + '<div class="grid-2" style="margin-bottom:8px;">'
+                                + '<div><label class="form-label" for="quick-edit-price">Harga Jual (Rp)</label>'
+                                + '<input type="number" id="quick-edit-price" class="form-input" style="min-height:38px;font-size:13px;" inputmode="numeric" min="100" step="500" value="' + (Number(target.price) || 0) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.saveQuickEdit(' + editingQuickIdx + ');}"></div>'
+                                + '<div><label class="form-label" for="quick-edit-hpp">HPP (Rp)</label>'
+                                + '<input type="number" id="quick-edit-hpp" class="form-input" style="min-height:38px;font-size:13px;" inputmode="numeric" min="0" step="100" placeholder="0" value="' + targetHpp + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();window.saveQuickEdit(' + editingQuickIdx + ');}"></div>'
+                                + '</div>'
+                                + '<div class="grid-2">'
+                                + '<button type="button" class="btn btn-outline btn-sm" onclick="window.cancelQuickEdit()">Batal</button>'
+                                + '<button type="button" class="btn btn-espresso btn-sm" onclick="window.saveQuickEdit(' + editingQuickIdx + ')">Simpan</button>'
+                                + '</div>';
+                        }
+                    }
+                }
+
                 var html = '';
-                for (var i = 0; i < QUICK_ITEMS.length; i++) {
-                    var p = QUICK_ITEMS[i];
+                for (var i = 0; i < state.quickItems.length; i++) {
+                    var p = state.quickItems[i];
                     var matchedQty = 0;
                     for (var j = 0; j < state.items.length; j++) {
-                        if (state.items[j].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[j].price) === p.price) {
+                        if (state.items[j].name.toLowerCase() === p.name.toLowerCase() && Number(state.items[j].price) === Number(p.price)) {
                             matchedQty = Number(state.items[j].outQty) || 0;
                             break;
                         }
                     }
                     var inList = matchedQty > 0;
                     var priceTxt = formatNumStr(p.price);
-                    html += '<button type="button" class="preset-chip ' + (inList ? 'in-list' : '') + '" onclick="window.clickPreset(' + i + ')">'
+                    var priceLabel = (quickEditMode && Number(p.hpp) > 0)
+                        ? ('(' + priceTxt + ' • HPP ' + formatNumStr(p.hpp) + ')')
+                        : ('(' + priceTxt + ')');
+                    var cls = 'preset-chip';
+                    if (quickEditMode) {
+                        cls += ' edit-mode';
+                        if (editingQuickIdx === i) cls += ' edit-selected';
+                    } else if (inList) {
+                        cls += ' in-list';
+                    }
+
+                    html += '<button type="button" class="' + cls + '" onclick="window.clickPreset(' + i + ')">'
+                        + (quickEditMode ? '<span class="chip-edit-icon">✎</span>' : '')
                         + '<span>' + escapeHtml(p.name) + '</span>'
-                        + '<span class="chip-price">(' + priceTxt + ')</span>'
-                        + (inList ? '<span class="chip-qty">' + matchedQty + '</span>' : '')
+                        + '<span class="chip-price">' + priceLabel + '</span>'
+                        + (!quickEditMode && inList ? '<span class="chip-qty">' + matchedQty + '</span>' : '')
                         + '</button>';
                 }
                 container.innerHTML = html;
@@ -2470,18 +2690,22 @@
                     var it = filtered[i];
                     var qty = Number(it.outQty) || 0;
                     var price = Number(it.price) || 0;
+                    var hpp = Number(it.hpp) || 0;
                     var initStock = Number(it.initialStock) || 0;
                     var sub = qty * price;
 
                     if (editingId === it.id) {
+                        var hppVal = hpp > 0 ? String(hpp) : '';
                         var stockVal = initStock > 0 ? String(initStock) : '';
                         html += '<div class="item-card editing">'
                             + '<div class="form-group"><label class="form-label">Nama Barang</label>'
                             + '<input type="text" id="edit-name-' + it.id + '" class="form-input" value="' + escapeHtml(it.name) + '"></div>'
                             + '<div class="grid-2" style="margin-bottom:10px;">'
-                            + '<div><label class="form-label">Harga (Rp)</label><input type="text" id="edit-price-' + it.id + '" class="form-input" inputmode="numeric" value="' + price + '" onclick="window.setQuickTarget(\'editPrice\')" oninput="window.handleManualNumberInput(this, \'editPrice\')"></div>'
-                            + '<div><label class="form-label">Stok Awal</label><input type="text" id="edit-stock-' + it.id + '" class="form-input" inputmode="numeric" value="' + stockVal + '" placeholder="Bebas" onclick="window.setQuickTarget(\'editStock\')" oninput="window.handleManualNumberInput(this, \'editStock\')"></div>'
+                            + '<div><label class="form-label">Harga Jual (Rp)</label><input type="text" id="edit-price-' + it.id + '" class="form-input" inputmode="numeric" value="' + price + '" onclick="window.setQuickTarget(\'editPrice\')" oninput="window.handleManualNumberInput(this, \'editPrice\')"></div>'
+                            + '<div><label class="form-label">HPP (Rp)</label><input type="text" id="edit-hpp-' + it.id + '" class="form-input" inputmode="numeric" value="' + hppVal + '" placeholder="0" onclick="window.setQuickTarget(\'editHpp\')" oninput="window.handleManualNumberInput(this, \'editHpp\')"></div>'
                             + '</div>'
+                            + '<div class="form-group"><label class="form-label">Stok Awal</label>'
+                            + '<input type="text" id="edit-stock-' + it.id + '" class="form-input" inputmode="numeric" value="' + stockVal + '" placeholder="Bebas" onclick="window.setQuickTarget(\'editStock\')" oninput="window.handleManualNumberInput(this, \'editStock\')"></div>'
                             + '<div class="grid-2">'
                             + '<button type="button" class="btn btn-outline btn-sm" onclick="window.cancelEdit()">Batal</button>'
                             + '<button type="button" class="btn btn-espresso btn-sm" onclick="window.saveEdit(\'' + it.id + '\')">Simpan</button>'
@@ -2489,6 +2713,7 @@
                         continue;
                     }
 
+                    var hppInfo = hpp > 0 ? '<span>HPP: ' + formatRupiah(hpp) + '</span>' : '';
                     var stockInfo = '';
                     if (initStock > 0) {
                         var sisa = initStock - qty;
@@ -2499,7 +2724,7 @@
                         + '<div class="item-top">'
                         + '<div class="item-info">'
                         + '<div class="item-name">' + escapeHtml(it.name) + '</div>'
-                        + '<div class="item-meta"><span><strong>' + formatRupiah(price) + '</strong></span>' + stockInfo + '</div>'
+                        + '<div class="item-meta"><span><strong>' + formatRupiah(price) + '</strong></span>' + hppInfo + stockInfo + '</div>'
                         + '</div>'
                         + '<div class="item-mini-actions">'
                         + '<button type="button" class="icon-btn" onclick="window.startEdit(\'' + it.id + '\')" aria-label="Edit">'
@@ -2938,6 +3163,7 @@
                         return {
                             name: it.name,
                             price: it.price,
+                            hpp: Number(it.hpp) || 0,
                             outQty: it.outQty,
                             initialStock: Number(it.initialStock) || 0
                         };
